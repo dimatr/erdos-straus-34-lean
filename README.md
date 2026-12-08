@@ -4,7 +4,7 @@
 
 This is the complete formal proof, in Lean 4 with Mathlib, of the main results of
 
-> D. Trybushnyi, *The exponent 3/4 for the exceptional sets of the equations K/n = 1/x+1/y+1/z* (2026, version 9).
+> D. Trybushnyi, *The exponent 3/4 for the exceptional sets of the equations K/n = 1/x+1/y+1/z* (2026), arXiv:2611.14167v2.
 
 It proves Theorem 1.1, Theorem E.1, Remark E.8 and Corollary E.2 with the constants of the paper, and Proposition 9.1 (the barrier
 for square sieve weights). Appendix G of the paper describes the formalization and lists the few places where a formal
@@ -153,7 +153,8 @@ LICENSE                       Apache License 2.0 (as Mathlib)
 ## Citation
 
 D. Trybushnyi, *Lean 4 formalization: the exponent 3/4 for the exceptional sets of K/n = 1/x + 1/y + 1/z*, version 3
-(2026). Formalization of the paper above (arXiv:2611.14167). Archived on Zenodo: all versions
-doi:10.5281/zenodo.23188521 (https://doi.org/10.5281/zenodo.23188521); version 2 doi:10.5281/zenodo.24017156; version 1
-doi:10.5281/zenodo.23188522. The Zenodo archive is the reference copy for the paper; this repository carries the same
-source and its history.
+(2026). Formalization of the paper above (arXiv:2611.14167v2). Archived on Zenodo: version 3
+doi:10.5281/zenodo.24976623 (https://doi.org/10.5281/zenodo.24976623); all versions doi:10.5281/zenodo.23188521;
+version 2 doi:10.5281/zenodo.24017156; version 1 doi:10.5281/zenodo.23188522. The Zenodo
+archive is the reference copy for the paper; the source, with its history, is also at
+https://github.com/dimatr/erdos-straus-34-lean.

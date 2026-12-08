@@ -4,18 +4,18 @@
 
 A run of `./compile.sh --lean4checker` on 2026-12-08 in a fresh copy of this directory, Linux x86_64, 2 cores, with
 Mathlib's build files already present in the local cache (`lake exe cache get` found nothing to download), so the time
-below is the build of the 105 project modules and the checks, plus 46 s to unpack the cached Mathlib files. Summary
+below is the build of the 105 project modules and the checks, plus 1 s to unpack the cached Mathlib files. Summary
 and statement audit:
 
 ```
-== [13:13:42] Toolchain
+== [14:13:38] Toolchain
 Lean (version 4.22.0, x86_64-unknown-linux-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)
 Lake version 5.0.0-src+ba2cbbf (Lean version 4.22.0)
-== [13:13:51] Dependencies (Mathlib v4.22.0, pinned in lake-manifest.json)
-== [13:15:32] Build (lake build)
-== [13:26:38] Source scan
+== [14:13:38] Dependencies (Mathlib v4.22.0, pinned in lake-manifest.json)
+== [14:13:44] Build (lake build)
+== [14:21:27] Source scan
 no sorry, admit, native_decide, implemented_by, unsafe, axiom or extern
-== [13:26:38] Statement audit (ImprovedStatementAudit.lean)
+== [14:21:27] Statement audit (ImprovedStatementAudit.lean)
   'main_bound_M' depends on axioms: [propext, Classical.choice, Quot.sound]
   'main_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
   'main_bound_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -27,21 +27,21 @@ no sorry, admit, native_decide, implemented_by, unsafe, axiom or extern
   'main_bound_ES_77' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ErdosStraus.Barrier.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
   'barrier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-== [13:27:00] Axioms of every declaration of every module
+== [14:21:52] Axioms of every declaration of every module
 2537 declarations in 105 modules, all within {propext, Classical.choice, Quot.sound}
-== [13:27:54] lean4checker (v4.22.0)
-== [13:27:54] lean4checker: kernel replay of every project module
-== [13:32:25] Summary
+== [14:22:50] lean4checker (v4.22.0)
+== [14:22:50] lean4checker: kernel replay of every project module
+== [14:27:44] Summary
   ok  build: 105 modules
   ok  source scan: clean
   ok  statement audit: 11 headline statements, axioms within {propext, Classical.choice, Quot.sound}
   ok  axiom audit: 2537 declarations in 105 modules
   ok  lean4checker: 105 modules replayed
-ALL CHECKS PASSED in 18m43s  (Lean (version 4.22.0, x86_64-unknown-linux-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release), Linux x86_64)
+ALL CHECKS PASSED in 14m06s  (Lean (version 4.22.0, x86_64-unknown-linux-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release), Linux x86_64)
 ```
 
 `lean4checker --fresh` (the whole environment, Mathlib included) was run for version 1 (below), not for versions 2
-and 3. Version 3 formalizes paper version 9 with its constants (Theorem 1.1, Remark E.8, Theorem E.1 for every `M ≥ 2¹⁸ K`,
+and 3. Version 3 formalizes arXiv:2611.14167v2 with its constants (Theorem 1.1, Remark E.8, Theorem E.1 for every `M ≥ 2¹⁸ K`,
 Corollary E.2); every declaration not reachable from the audit statements was removed.
 
 ## Version 2 (2026-10-12)
