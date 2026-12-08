@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build and check the Lean 4 formalization of
-# "The exponent 3/4 for the exceptional sets of the equations K/n = 1/x+1/y+1/z" (D. Trybushnyi, 2026, version 8):
+# "The exponent 3/4 for the exceptional sets of the equations K/n = 1/x+1/y+1/z" (D. Trybushnyi, 2026, version 9):
 # a complete formal proof of Theorem 1.1, E_K(N) <= N exp(-((log N)^3/K)^{1/4}/220) for N >= 2^{2^77} and
 # 4 <= K <= (log N)^3/2^72, of Theorem E.1 (the constant 1/(9.7 M^{1/4}) for every M >= 2^18 K in its range),
 # of Corollary E.2 (K = 4) and of Proposition 9.1. Start reading at

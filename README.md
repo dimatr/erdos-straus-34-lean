@@ -4,7 +4,7 @@
 
 This is the complete formal proof, in Lean 4 with Mathlib, of the main results of
 
-> D. Trybushnyi, *The exponent 3/4 for the exceptional sets of the equations K/n = 1/x+1/y+1/z* (2026, version 8).
+> D. Trybushnyi, *The exponent 3/4 for the exceptional sets of the equations K/n = 1/x+1/y+1/z* (2026, version 9).
 
 It proves Theorem 1.1, Theorem E.1, Remark E.8 and Corollary E.2 with the constants of the paper, and Proposition 9.1 (the barrier
 for square sieve weights). Appendix G of the paper describes the formalization and lists the few places where a formal

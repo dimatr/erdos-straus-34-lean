@@ -4,7 +4,7 @@ import ErdosStraus.Barrier
 # Statement audit for the headline statements
 
 Theorem numbers refer to the paper *The exponent 3/4 for the exceptional sets of the equations
-K/n = 1/x+1/y+1/z* (version 8): Theorem 1.1 (`thm:main`), Remark E.8 (`rem:N0`), Theorem E.1 (`thm:A`), Corollary E.2 (`cor:ES`) and
+K/n = 1/x+1/y+1/z* (version 9): Theorem 1.1 (`thm:main`), Remark E.8 (`rem:N0`), Theorem E.1 (`thm:A`), Corollary E.2 (`cor:ES`) and
 Proposition 9.1 (`prop:barrier`).
 
 Everything a statement below mentions is restated from Mathlib definitions only:
