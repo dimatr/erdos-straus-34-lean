@@ -9,8 +9,8 @@ public import Solution
 
 The headline statements are stated in `Challenge.lean` from Mathlib definitions only, and proved
 verbatim in `Solution.lean`. Theorem numbers refer to the paper *The exponent 3/4 for the exceptional
-sets of the equations K/n = 1/x+1/y+1/z* (arXiv:2611.14167v3): Theorem 1.1 (`thm:main`), Theorem 8.3
-(`thm:A`), Remark D.5 (`rem:N0`), Corollary D.4 (`cor:ES`) and Proposition 9.1 (`prop:barrier`).
+sets of the equations K/n = 1/x+1/y+1/z* (arXiv:2611.14167v2): Theorem 1.1 (`thm:main`), Theorem E.1
+(`thm:A`), Remark E.8 (`rem:N0`), Corollary E.2 (`cor:ES`) and Proposition 9.1 (`prop:barrier`).
 
 This file checks that the Mathlib-only definitions agree with the library's own by `rfl`:
 * `ErdosStraus34.EK K N = #{2 ≤ n ≤ N : ¬ Representable K n}` is the library's `ErdosStraus.Uniform.EKu`;

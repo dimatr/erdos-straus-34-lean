@@ -4,10 +4,10 @@
 
 This is the complete formal proof, in Lean 4 with Mathlib, of the main results of
 
-> D. Trybushnyi, *The exponent 3/4 for the exceptional sets of the equations K/n = 1/x+1/y+1/z* (2026), arXiv:2611.14167v3.
+> D. Trybushnyi, *The exponent 3/4 for the exceptional sets of the equations K/n = 1/x+1/y+1/z* (2026), arXiv:2611.14167v2.
 
-It proves Theorem 1.1, Theorem 8.3 (Theorem A), Remark D.5 and Corollary D.4 with the constants of the paper, and
-Proposition 9.1 (the barrier for square sieve weights). Appendix F of the paper describes the formalization and lists the
+It proves Theorem 1.1, Theorem E.1 (Theorem A), Remark E.8 and Corollary E.2 with the constants of the paper, and
+Proposition 9.1 (the barrier for square sieve weights). Appendix G of the paper describes the formalization and lists the
 few places where a formal statement differs from the text.
 
 Version 4 ports version 3 (Lean 4.22.0) to Lean 4.37.1 and the module system, and splits the headline statements into
@@ -25,19 +25,19 @@ inequalities are proved in the kernel from rational bounds on `log 2` and `e`, w
 
     E_K(N) ≤ N exp(-((log N)³/K)^{1/4} / 220).
 
-**Theorem 8.3 (Theorem A).** Let `K ≥ 4`, `h = ⌊log₂ N⌋ ≥ 4096`, and let `M ≥ 2¹⁸ K` be an integer with `M h ≥ 2⁹⁷` and
+**Theorem E.1 (Theorem A).** Let `K ≥ 4`, `h = ⌊log₂ N⌋ ≥ 4096`, and let `M ≥ 2¹⁸ K` be an integer with `M h ≥ 2⁹⁷` and
 `2⁵³ M ≤ h³`. Then
 
     E_K(N) ≤ N exp(-(log N)^{3/4} / (9.7 M^{1/4})).
 
-**Remark D.5.** For `18 ≤ s ≤ 56`, `N ≥ 2^{2^{95−s}}` and `4 ≤ K ≤ (log N)³/2^{54+s}` (the case `M = 2^s K`):
+**Remark E.8.** For `18 ≤ s ≤ 56`, `N ≥ 2^{2^{95−s}}` and `4 ≤ K ≤ (log N)³/2^{54+s}` (the case `M = 2^s K`):
 
     E_K(N) ≤ N exp(-((log N)³/K)^{1/4} / C)    whenever 9.7⁴ · 2^s ≤ C⁴,
 
 so Theorem 1.1 holds with `(c, B, N₀) = (1/220, 2⁷², 2^{2^77})`, `(1/4970, 2⁹⁰, 2^{2^59})` and
 `(1/159000, 2¹¹⁰, 2^{2^39})`.
 
-**Corollary D.4.** For `N ≥ 2^{2^59}` the same holds at `K = 4` with `M = max(2²⁰, ⌈2⁹⁷/h⌉)`; the constant
+**Corollary E.2.** For `N ≥ 2^{2^59}` the same holds at `K = 4` with `M = max(2²⁰, ⌈2⁹⁷/h⌉)`; the constant
 `9.7 M^{1/4}` is at most `7024`, `1477` and `311` for `N ≥ 2^{2^59}`, `2^{2^68}` and `2^{2^77}`.
 
 `E_K(N)` is `#{2 ≤ n ≤ N : no positive integers x, y, z with K/n = 1/x + 1/y + 1/z in ℚ}`. Thresholds `N ≥ 2^{2^m}`
@@ -86,14 +86,14 @@ otherwise ends with `ALL CHECKS PASSED`. `VERIFICATION.md` records a clean run.
    - `u`, `sieveFamily`, `sieveWeight` are the events and the sieve weight of Proposition 9.1.
 
    The theorems are `thm_main` (Theorem 1.1), `thm_A` (Theorem A), `thm_main_gen`, `thm_main_59`, `thm_main_39`
-   (Remark D.5), `cor_ES`, `cor_ES_59`, `cor_ES_68`, `cor_ES_77` (Corollary D.4) and `barrier` (Proposition 9.1), in
+   (Remark E.8), `cor_ES`, `cor_ES_59`, `cor_ES_68`, `cor_ES_77` (Corollary E.2) and `barrier` (Proposition 9.1), in
    the namespace `ErdosStraus34`. Compare these statements with the paper; nothing else needs to be read to know what
    was proved. `Solution.lean` repeats them verbatim with proofs from the library, and Comparator (`comparator.json`)
    checks that the two agree. `ImprovedStatementAudit.lean` checks by `rfl` that the Mathlib-only definitions equal the
    library's own and prints the axioms of every headline result.
 2. **`ErdosStraus/BoxA/StageM.lean`** and **`ErdosStraus/BoxA/Headline.lean`.** `erdos_straus_EK_M` is Theorem A;
    `thm_main_gen` (with `thm_main`, `thm_main_59`, `thm_main_39`), `cor_ES` and `cor_ES_59/68/77` derive
-   Theorem 1.1, Remark D.5 and Corollary D.4 from it.
+   Theorem 1.1, Remark E.8 and Corollary E.2 from it.
 3. **The proof, in the order of the paper:**
 
 | step | paper | file | main declarations |
@@ -121,8 +121,8 @@ otherwise ends with `ALL CHECKS PASSED`. `VERIFICATION.md` records a clean run.
 | one class | Prop. `prop:oneclass` | `BoxA/ClassKZ.lean`, `Annealed/FrClass2.lean` | `class_bound_genF` |
 | one level, sum over `s` | Props. `prop:onelevel`, `prop:sums` | `Uniform/Level.lean` | `rcls_bound`, `levelU` |
 | choice of the level, exponent | Lemmas `lem:chooseL`, `lem:exponent`, `lem:L0K` | `Uniform/Level.lean`, `Annealed/FrBoot1.lean`, `BoxA/StageM.lean` | `EthU_le`, `core_realM`, `L0M_props` |
-| Theorem A | §8.3 | `Uniform/Final.lean`, `BoxA/StageM.lean` | `final_atU`, `erdos_straus_EK_M` |
-| Theorem 1.1, Remark D.5, Corollary D.4 | §1, §8, App. D | `BoxA/Headline.lean` | `thm_main_gen`, `thm_main`, `cor_ES` |
+| Theorem A | §E | `Uniform/Final.lean`, `BoxA/StageM.lean` | `final_atU`, `erdos_straus_EK_M` |
+| Theorem 1.1, Remark E.8, Corollary E.2 | §1, §E | `BoxA/Headline.lean` | `thm_main_gen`, `thm_main`, `cor_ES` |
 | barrier | Prop. 9.1 | `Barrier.lean` | `Barrier.barrier`, `Barrier.christoffel` |
 
 Declaration names omit the namespace prefixes `ErdosStraus`, `ErdosStraus.Annealed`, `ErdosStraus.Free`,
@@ -157,7 +157,7 @@ ErdosStraus/                  the development (namespaces ErdosStraus, ...Anneal
   Annealed/                   the conditional events, the cluster bounds, Brun's sieve, the divisor sum
   Uniform/                    divisor reduction, Euler products, Brun with λ_K, the mass of F₀, class and level bounds
   BoxA/                       the whole Type II family: Key Lemma, deduplication, the core and its mass, the gas,
-                              Theorem A, Theorem 1.1, Corollary D.4
+                              Theorem A, Theorem 1.1, Corollary E.2
   Barrier.lean                Proposition 9.1 of the paper
 compile.sh                    build and check everything (see above)
 VERIFICATION.md               log of a clean run of ./compile.sh --all
@@ -175,7 +175,7 @@ paper's statement on the use of AI tools and `formalization.yaml` give the detai
 ## Citation
 
 D. Trybushnyi, *Lean 4 formalization: the exponent 3/4 for the exceptional sets of K/n = 1/x + 1/y + 1/z*, version 4
-(2026). Formalization of the paper above (arXiv:2611.14167v3). Earlier versions are archived on Zenodo: version 3
-doi:10.5281/zenodo.24976623 (Lean 4.22.0, for arXiv:2611.14167v2); all versions doi:10.5281/zenodo.23188521;
+(2026). Formalization of the paper above (arXiv:2611.14167v2). Earlier versions are archived on Zenodo: version 3
+doi:10.5281/zenodo.24976623 (Lean 4.22.0, the same statements); all versions doi:10.5281/zenodo.23188521;
 version 2 doi:10.5281/zenodo.24017156; version 1 doi:10.5281/zenodo.23188522. The source, with its history, is at
 https://github.com/dimatr/erdos-straus-34-lean.

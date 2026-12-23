@@ -11,7 +11,7 @@ public import ErdosStraus.Barrier
 The statements and definitions of `Challenge.lean`, verbatim, proved from the library `ErdosStraus`.
 
 D. Trybushnyi, *The exponent 3/4 for the exceptional sets of the equations K/n = 1/x+1/y+1/z*,
-arXiv:2611.14167v3. Theorem numbers refer to that version.
+arXiv:2611.14167v2. Theorem numbers refer to that version.
 
 For an integer `K ≥ 4`, `E_K(N)` is the number of integers `2 ≤ n ≤ N` for which `K/n` is not a sum
 `1/x + 1/y + 1/z` of three unit fractions with positive integers `x, y, z` (for `K = 4` this is the
@@ -19,9 +19,9 @@ Erdős–Straus problem). The statements below give
 
 * Theorem 1.1: `E_K(N) ≤ N exp(-c ((log N)^3 / K)^{1/4})` with `c = 1/220` for `N ≥ 2^{2^77}`
   and `4 ≤ K ≤ (log N)^3 / 2^72`;
-* Theorem 8.3 (Theorem A), the explicit form behind it, and Remark D.5, the trade-off between the
+* Theorem E.1 (Theorem A), the explicit form behind it, and Remark E.8, the trade-off between the
   threshold `N₀`, the constant `c` and the range of `K`;
-* Corollary D.4, the case `K = 4`;
+* Corollary E.2, the case `K = 4`;
 * Proposition 9.1, the barrier: in the model where the Type II classes are independent events, no
   square-weight sieve of this kind beats the exponent 3/4.
 
@@ -43,12 +43,12 @@ noncomputable def EK (K N : ℕ) : ℕ :=
 /-- The constant `1/(9.7 M^{1/4})` of Theorem A. -/
 noncomputable def cU (M : ℕ) : ℝ := 1 / (9.7 * (M : ℝ) ^ ((1 : ℝ) / 4))
 
-/-- `max(2^20, ⌈2^97 / h⌉)`, the parameter `M` of Corollary D.4 (`h = ⌊log₂ N⌋`). -/
+/-- `max(2^20, ⌈2^97 / h⌉)`, the parameter `M` of Corollary E.2 (`h = ⌊log₂ N⌋`). -/
 def MES (h : ℕ) : ℕ := max (2 ^ 20) ((2 ^ 97 + h - 1) / h)
 
-/-! ### Theorem A, Theorem 1.1, Remark D.5, Corollary D.4 -/
+/-! ### Theorem A, Theorem 1.1, Remark E.8, Corollary E.2 -/
 
-/-- **Theorem 8.3 (Theorem A).** Let `K ≥ 4`, `h = ⌊log₂ N⌋ ≥ 4096`, and let `M ≥ 2^18 K` be an
+/-- **Theorem E.1 (Theorem A).** Let `K ≥ 4`, `h = ⌊log₂ N⌋ ≥ 4096`, and let `M ≥ 2^18 K` be an
 integer with `M h ≥ 2^97` and `2^53 M ≤ h^3`. Then
 `E_K(N) ≤ N exp(-(log N)^{3/4} / (9.7 M^{1/4}))`. -/
 theorem thm_A (K : ℕ) (hK : 4 ≤ K) (M : ℕ) (hM : 2 ^ 18 * K ≤ M) (N : ℕ)
@@ -65,7 +65,7 @@ theorem thm_main (K : ℕ) (hK : 4 ≤ K) (N : ℕ) (hN : 2 ^ 77 ≤ Nat.log 2 N
       ≤ (N : ℝ) * Real.exp (-(1 / 220 * (Real.log (N : ℝ) ^ 3 / K) ^ ((1 : ℝ) / 4))) :=
   ErdosStraus.BoxA.thm_main K N hK hN hKB
 
-/-- **Remark D.5**, the family behind Theorem 1.1: for `18 ≤ s ≤ 56`, `N ≥ 2^{2^{95-s}}` and
+/-- **Remark E.8**, the family behind Theorem 1.1: for `18 ≤ s ≤ 56`, `N ≥ 2^{2^{95-s}}` and
 `4 ≤ K ≤ (log N)^3 / 2^{54+s}`, `E_K(N) ≤ N exp(-((log N)^3 / K)^{1/4} / C)` for every `C > 0`
 with `9.7^4 · 2^s ≤ C^4`. -/
 theorem thm_main_gen (K N s : ℕ) (C : ℝ) (hK : 4 ≤ K) (hs18 : 18 ≤ s) (hs : s ≤ 56)
@@ -75,38 +75,38 @@ theorem thm_main_gen (K N s : ℕ) (C : ℝ) (hK : 4 ≤ K) (hs18 : 18 ≤ s) (h
       ≤ (N : ℝ) * Real.exp (-(1 / C * (Real.log (N : ℝ) ^ 3 / K) ^ ((1 : ℝ) / 4))) :=
   ErdosStraus.BoxA.thm_main_gen K N s C hK hs18 hs hN hKB hC hC4
 
-/-- **Remark D.5** at `N₀ = 2^{2^59}`: `c = 1/4970` and `B = 2^90`. -/
+/-- **Remark E.8** at `N₀ = 2^{2^59}`: `c = 1/4970` and `B = 2^90`. -/
 theorem thm_main_59 (K : ℕ) (hK : 4 ≤ K) (N : ℕ) (hN : 2 ^ 59 ≤ Nat.log 2 N)
     (hKB : (K : ℝ) * 2 ^ 90 ≤ Real.log (N : ℝ) ^ 3) :
     ((EK K N : ℕ) : ℝ)
       ≤ (N : ℝ) * Real.exp (-(1 / 4970 * (Real.log (N : ℝ) ^ 3 / K) ^ ((1 : ℝ) / 4))) :=
   ErdosStraus.BoxA.thm_main_59 K N hK hN hKB
 
-/-- **Remark D.5** at `N₀ = 2^{2^39}`: `c = 1/159000` and `B = 2^110`. -/
+/-- **Remark E.8** at `N₀ = 2^{2^39}`: `c = 1/159000` and `B = 2^110`. -/
 theorem thm_main_39 (K : ℕ) (hK : 4 ≤ K) (N : ℕ) (hN : 2 ^ 39 ≤ Nat.log 2 N)
     (hKB : (K : ℝ) * 2 ^ 110 ≤ Real.log (N : ℝ) ^ 3) :
     ((EK K N : ℕ) : ℝ)
       ≤ (N : ℝ) * Real.exp (-(1 / 159000 * (Real.log (N : ℝ) ^ 3 / K) ^ ((1 : ℝ) / 4))) :=
   ErdosStraus.BoxA.thm_main_39 K N hK hN hKB
 
-/-- **Corollary D.4** (`K = 4`): for `N ≥ 2^{2^59}`,
+/-- **Corollary E.2** (`K = 4`): for `N ≥ 2^{2^59}`,
 `E_4(N) ≤ N exp(-(log N)^{3/4} / (9.7 M^{1/4}))` with `M = max(2^20, ⌈2^97 / ⌊log₂ N⌋⌉)`. -/
 theorem cor_ES (N : ℕ) (hN : 2 ^ 59 ≤ Nat.log 2 N) :
     ((EK 4 N : ℕ) : ℝ)
       ≤ (N : ℝ) * Real.exp (-cU (MES (Nat.log 2 N)) * Real.log (N : ℝ) ^ ((3 : ℝ) / 4)) :=
   ErdosStraus.BoxA.cor_ES N hN
 
-/-- **Corollary D.4**, numerically: `E_4(N) ≤ N exp(-(log N)^{3/4} / 7024)` for `N ≥ 2^{2^59}`. -/
+/-- **Corollary E.2**, numerically: `E_4(N) ≤ N exp(-(log N)^{3/4} / 7024)` for `N ≥ 2^{2^59}`. -/
 theorem cor_ES_59 (N : ℕ) (hN : 2 ^ 59 ≤ Nat.log 2 N) :
     ((EK 4 N : ℕ) : ℝ) ≤ (N : ℝ) * Real.exp (-(Real.log (N : ℝ) ^ ((3 : ℝ) / 4) / 7024)) :=
   ErdosStraus.BoxA.cor_ES_59 N hN
 
-/-- **Corollary D.4**, numerically: `E_4(N) ≤ N exp(-(log N)^{3/4} / 1477)` for `N ≥ 2^{2^68}`. -/
+/-- **Corollary E.2**, numerically: `E_4(N) ≤ N exp(-(log N)^{3/4} / 1477)` for `N ≥ 2^{2^68}`. -/
 theorem cor_ES_68 (N : ℕ) (hN : 2 ^ 68 ≤ Nat.log 2 N) :
     ((EK 4 N : ℕ) : ℝ) ≤ (N : ℝ) * Real.exp (-(Real.log (N : ℝ) ^ ((3 : ℝ) / 4) / 1477)) :=
   ErdosStraus.BoxA.cor_ES_68 N hN
 
-/-- **Corollary D.4**, numerically: `E_4(N) ≤ N exp(-(log N)^{3/4} / 311)` for `N ≥ 2^{2^77}`. -/
+/-- **Corollary E.2**, numerically: `E_4(N) ≤ N exp(-(log N)^{3/4} / 311)` for `N ≥ 2^{2^77}`. -/
 theorem cor_ES_77 (N : ℕ) (hN : 2 ^ 77 ≤ Nat.log 2 N) :
     ((EK 4 N : ℕ) : ℝ) ≤ (N : ℝ) * Real.exp (-(Real.log (N : ℝ) ^ ((3 : ℝ) / 4) / 311)) :=
   ErdosStraus.BoxA.cor_ES_77 N hN

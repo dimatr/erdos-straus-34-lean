@@ -27,11 +27,11 @@ sources:
   - title: "The exponent 3/4 for the exceptional sets of the equations K/n = 1/x+1/y+1/z"
     authors:
       - "Dmytro Trybushnyi"
-    id: "arXiv:2611.14167v3"
+    id: "arXiv:2611.14167v2"
     type: "paper"
-    location: "https://arxiv.org/abs/2611.14167v3"
+    location: "https://arxiv.org/abs/2611.14167v2"
     relationship: "formalizes"
-    license: "unknown"
+    license: "arXiv.org perpetual non-exclusive license"
     author_endorsement: "participated"
   - title: "Counting the number of solutions to the Erdős–Straus equation on unit fractions"
     authors:
@@ -49,15 +49,15 @@ related_formalizations:
   - id: "https://doi.org/10.5281/zenodo.24976623"
     relationship: "supersedes"
     note: >-
-      Version 3 of the same package, for Lean 4.22.0 and Mathlib v4.22.0 and arXiv:2611.14167v2. This
+      Version 3 of the same package, for Lean 4.22.0 and Mathlib v4.22.0, with the same statements. This
       version ports it to Lean 4.37.1 and the module system and adds the Challenge/Solution split; the
       statements and proofs are unchanged.
 
 status:
   scope: >-
     Formalized with all explicit constants: Theorem 1.1 (c = 1/220, B = 2^72, N0 = 2^(2^77)),
-    Theorem 8.3 (Theorem A, every M >= 2^18 K in its range), Remark D.5 (the family 18 <= s <= 56 and
-    the cases N0 = 2^(2^59) and N0 = 2^(2^39)), Corollary D.4 (K = 4, with the numerical constants
+    Theorem E.1 (Theorem A, every M >= 2^18 K in its range), Remark E.8 (the family 18 <= s <= 56 and
+    the cases N0 = 2^(2^59) and N0 = 2^(2^39)), Corollary E.2 (K = 4, with the numerical constants
     7024, 1477 and 311) and Proposition 9.1 (the barrier), with every lemma and proposition used in
     their proofs. Not formalized: the asymptotic remark after Proposition 9.1, the heuristic and
     expository parts of the paper, and the discussion of previous work.
@@ -76,7 +76,7 @@ automation:
         chose the method (composite moduli, the link factor, rough moduli against the loss of a power of
         log log N), checked the statements and reviewed the work.
       cost:
-        wall_time: "about four months, September to December 2026"
+        wall_time: "about seven months, late May to December 2026"
         spend_usd: "subscription-based"
         hardware: "cloud sandbox (2 cores, 8 GB) and a local machine"
       prompting_notes: >-
@@ -93,12 +93,13 @@ fidelity:
   divergences: >-
     None changes a conclusion. (1) Thresholds N >= 2^(2^m) are stated as 2^m <= Nat.log 2 N, which is
     equivalent; representability is the equation K/n = 1/x + 1/y + 1/z in the rationals with positive
-    integers x, y, z. (2) Proposition 9.1 is formalized for an arbitrary finite set of triples of
-    positive integers, which includes the set of the statement. (3) The paper's Appendix F lists the
-    internal differences: the Type II lemma carries a redundant hypothesis n >= (a+1)u_t, giving the
-    term 2L+3 in the one-level threshold; the key lemma is stated twice; events and triples range over
-    the natural numbers; a few numerical routes differ; the choice of one triple per event uses an
-    injective key built with Nat.pair; the weighted-pairs lemma is formalized in a more general form.
+    integers x, y, z. (2) Proposition 9.1 is formalized with K >= 4 and for an arbitrary finite set of
+    triples of positive integers, which includes the Type II triples of the statement. (3) The paper's
+    Appendix G lists the internal differences: the Type II lemma carries a redundant hypothesis
+    n >= (a+1)u_t, giving an extra term in the one-class bound; the key lemma is stated twice;
+    Propositions 8.2 and E.6 are stated formally for L >= L0 with 2^9 M <= L0^3, the only case used,
+    rather than for K <= L^3; events and triples range over the natural numbers; a few numerical routes
+    differ; the choice of one triple per event uses an injective key built with Nat.pair.
 
 review:
   status: "self-assessed"
@@ -119,42 +120,42 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "c = 1/220, B = 2^72, N0 = 2^(2^77); E_K(N) is ErdosStraus34.EK."
-    - source: "Theorem 8.3 (Theorem A)"
+    - source: "Theorem E.1 (Theorem A)"
       lean: "ErdosStraus34.thm_A"
       module: "Challenge"
       status: "proved"
       note: "Every integer M >= 2^18 K with M h >= 2^97 and 2^53 M <= h^3, h = floor(log2 N) >= 4096."
-    - source: "Remark D.5"
+    - source: "Remark E.8"
       lean: "ErdosStraus34.thm_main_gen"
       module: "Challenge"
       status: "proved"
       note: "The family 18 <= s <= 56; Theorem 1.1 is the case s = 18, C = 220."
-    - source: "Remark D.5 (N0 = 2^(2^59))"
+    - source: "Remark E.8 (N0 = 2^(2^59))"
       lean: "ErdosStraus34.thm_main_59"
       module: "Challenge"
       status: "proved"
       note: "c = 1/4970, B = 2^90."
-    - source: "Remark D.5 (N0 = 2^(2^39))"
+    - source: "Remark E.8 (N0 = 2^(2^39))"
       lean: "ErdosStraus34.thm_main_39"
       module: "Challenge"
       status: "proved"
       note: "c = 1/159000, B = 2^110."
-    - source: "Corollary D.4"
+    - source: "Corollary E.2"
       lean: "ErdosStraus34.cor_ES"
       module: "Challenge"
       status: "proved"
       note: "K = 4 with M = max(2^20, ceil(2^97 / floor(log2 N)))."
-    - source: "Corollary D.4 (numerical constants)"
+    - source: "Corollary E.2 (numerical constants)"
       lean: "ErdosStraus34.cor_ES_59"
       module: "Challenge"
       status: "proved"
       note: "E_4(N) <= N exp(-(log N)^(3/4) / 7024) for N >= 2^(2^59)."
-    - source: "Corollary D.4 (numerical constants)"
+    - source: "Corollary E.2 (numerical constants)"
       lean: "ErdosStraus34.cor_ES_68"
       module: "Challenge"
       status: "proved"
       note: "E_4(N) <= N exp(-(log N)^(3/4) / 1477) for N >= 2^(2^68)."
-    - source: "Corollary D.4 (numerical constants)"
+    - source: "Corollary E.2 (numerical constants)"
       lean: "ErdosStraus34.cor_ES_77"
       module: "Challenge"
       status: "proved"
