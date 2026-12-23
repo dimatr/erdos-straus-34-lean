@@ -1,5 +1,50 @@
 # Verification record
 
+## Version 4 (2026-12-23)
+
+A run of `./compile.sh --all` on 2026-12-23 in a fresh clone of branch `palomar` (commit `67b993a`, tree `ab258c756aa4`), Linux x86_64,
+2 cores, 8 GB, with Mathlib's build files in the local cache. It builds the 105 library modules with `Challenge`,
+`Solution` and `ImprovedStatementAudit`, scans the sources, runs the statement and axiom audits, replays every module
+and `Solution` with the toolchain's `leanchecker`, and runs Comparator (`scripts/verify-comparator.sh` from the Palomar
+template), which checks `Solution` against `Challenge` and replays the proofs in Lean's kernel, con-ron and NanoDa:
+
+```
+== [09:45:33] Toolchain
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+== [09:45:33] Dependencies (Mathlib v4.37.1, pinned in lake-manifest.json)
+== [09:47:13] Build (lake build)
+== [09:51:28] Source scan
+no sorry, admit, native_decide, implemented_by, unsafe, axiom or extern (Challenge.lean excepted: statements only)
+== [09:51:28] Statement audit (ImprovedStatementAudit.lean)
+  'ErdosStraus34.thm_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ErdosStraus34.thm_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ErdosStraus34.thm_main_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ErdosStraus34.thm_main_59' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ErdosStraus34.thm_main_39' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ErdosStraus34.cor_ES' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ErdosStraus34.cor_ES_59' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ErdosStraus34.cor_ES_68' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ErdosStraus34.cor_ES_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ErdosStraus34.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+== [09:51:35] Axioms of every declaration of every module
+2856 declarations in 106 modules, all within {propext, Classical.choice, Quot.sound}
+== [09:51:42] leanchecker: kernel replay of every project module
+== [09:58:38] Comparator: Solution against Challenge (Lean kernel, con-ron, NanoDa)
+  con-ron kernel accepts the solution
+  nanoda kernel accepts the solution
+  Lean default kernel accepts the solution
+  Your solution is okay!
+== [10:01:42] Summary
+  ok  build: 105 modules
+  ok  source scan: clean
+  ok  statement audit: 10 headline statements, axioms within {propext, Classical.choice, Quot.sound}
+  ok  axiom audit: 2856 declarations in 106 modules
+  ok  leanchecker: 105 modules and Solution replayed
+  ok  comparator: Solution matches Challenge, accepted by Lean's kernel, con-ron and NanoDa
+ALL CHECKS PASSED in 16m09s  (Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release), Linux x86_64)
+```
+
 ## Version 3 (2026-12-08)
 
 A run of `./compile.sh --lean4checker` on 2026-12-08 in a fresh copy of this directory, Linux x86_64, 2 cores, with
