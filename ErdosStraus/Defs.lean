@@ -1,4 +1,8 @@
-import ErdosStraus.Core
+module
+
+public import ErdosStraus.Core
+
+@[expose] public section
 /-!
 # Concrete objects of the proof (PROOFS-K §73.0, §73.5), in core Lean
 

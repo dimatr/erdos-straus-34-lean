@@ -1,4 +1,8 @@
-import ErdosStraus.Transfer
+module
+
+public import ErdosStraus.Transfer
+
+@[expose] public section
 /-!
 # Abstract events: definitions and the transfer machinery
 
@@ -322,7 +326,7 @@ theorem transferE (fam : List Ev) (k N : Nat) (hv : ∀ t ∈ fam, t.Valid) :
   have hcard := card_small_subs fam k
   have hc0 : (0:Int) ≤ lsum (subs fam) (fun T => if T.length ≤ k then 1 else 0) := by
     have := lsum_le (subs fam) (f := fun _ => (0:Int)) (g := fun T => if T.length ≤ k then 1 else 0)
-      (fun T => by dsimp only; split <;> omega)
+      (fun T => by (try dsimp only); split <;> omega)
     have z : lsum (subs fam) (fun _ => (0:Int)) = 0 := by
       induction (subs fam) with
       | nil => rfl

@@ -1,5 +1,9 @@
-import ErdosStraus.Annealed.FrAvg
-import ErdosStraus.Annealed.FrFubini
+module
+
+public import ErdosStraus.Annealed.FrAvg
+public import ErdosStraus.Annealed.FrFubini
+
+@[expose] public section
 /-!
 # Free-order Fubini with a decoupled base constant (`FamOKJD`): the per-site sums
 

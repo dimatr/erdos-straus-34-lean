@@ -1,4 +1,8 @@
-import ErdosStraus.Annealed.FrDefs
+module
+
+public import ErdosStraus.Annealed.FrDefs
+
+@[expose] public section
 /-!
 # Free-order Fubini: shapes, relabelling, averaging over orders, shape count (design notes §6c)
 
@@ -89,7 +93,9 @@ theorem deg_relabel (H : Shape m) (σ : Perm (Fin m)) (a : Fin (m + 1)) :
     deg (H.relabel σ) a = deg H (liftP σ a) := by
   unfold deg
   apply card_equiv (liftP σ)
-  intro b; simp [Shape.relabel]
+  intro b
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  rfl
 
 theorem te_relabel (H : Shape m) (σ : Perm (Fin m)) (i : Fin m) :
     te (H.relabel σ) i.succ = rho H (σ i) + rk σ.symm (nbr H (σ i)) (σ i) := by

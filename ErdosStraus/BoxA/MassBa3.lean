@@ -1,5 +1,9 @@
-import ErdosStraus.BoxA.MassBa2
-import ErdosStraus.BoxA.CondBa
+module
+
+public import ErdosStraus.BoxA.MassBa2
+public import ErdosStraus.BoxA.CondBa
+
+@[expose] public section
 /-!
 # Box mass, part 3: one scale and one `e`
 
@@ -104,7 +108,7 @@ theorem memTBa {L B D X e ρ A0 C0 Y P0 E0 : ℕ} (hY : 1 ≤ Y) (hYA : Y ≤ A0
       have h1 : q ∣ Numer.K * ρ * p.1.2 ^ 2 * p.2 := dvd_mul_of_dvd_right hqd _
       have h2 : q ∣ 1 := (Nat.dvd_add_right h1).mp (hqe.trans hcur)
       exact hq.one_lt.ne' (Nat.dvd_one.mp h2)
-    exact Nat.Coprime.mul (Nat.Coprime.mul hKe hce) hdcop
+    exact Nat.Coprime.mul_left (Nat.Coprime.mul_left hKe hce) hdcop
   have hcls : e ∣ a + ρ * p.1.2 := class_of_curve hcdcop hdiv hcur hpos
   have hprod : ∀ q, q.Prime → q ≤ QF L → q ∣ t.u / e → False := by
     intro q hq hqQ hqv
@@ -190,7 +194,7 @@ theorem scale_massBa {L B D X t e ρ P0 : ℕ} (hL : 2 ^ 23 ≤ L) (hB : 1 ≤ B
       have h1 : q ∣ Numer.K * ρ * p.1.2 ^ 2 * p.2 := dvd_mul_of_dvd_right hqd _
       have h2 : q ∣ 1 := (Nat.dvd_add_right h1).mp (hqe.trans hcur)
       exact hq.one_lt.ne' (Nat.dvd_one.mp h2)
-    have hcop : Nat.Coprime (Numer.K * p.1.2 * p.2) e := Nat.Coprime.mul (Nat.Coprime.mul hKe hce) hdcop
+    have hcop : Nat.Coprime (Numer.K * p.1.2 * p.2) e := Nat.Coprime.mul_left (Nat.Coprime.mul_left hKe hce) hdcop
     have hec : e * p.1.2 ≤ e * (2 * B) := Nat.mul_le_mul_left e hc2.le
     have hec0 : 0 < e * p.1.2 := Nat.mul_pos (by omega) hc
     have hdivle : X / 16 / (e * (2 * B)) ≤ X / 16 / (e * p.1.2) := Nat.div_le_div_left hec hec0
@@ -246,7 +250,7 @@ theorem scale_massBa {L B D X t e ρ P0 : ℕ} (hL : 2 ^ 23 ≤ L) (hB : 1 ≤ B
   have hA : (0:ℝ) ≤ lam / (443 * (Numer.K:ℝ) * (ell L : ℝ)) := by positivity
   calc lam / (443 * (Numer.K:ℝ) * (ell L : ℝ)) * (1953 / 32768) * ((Nat.totient e : ℝ) / (e:ℝ) ^ 2)
       = lam / (443 * (Numer.K:ℝ) * (ell L : ℝ)) * (63 / 128 / (e:ℝ) * (31 / 256 * ((Nat.totient e : ℝ) / e))) := by
-        field_simp; ring
+        field_simp <;> ring
     _ ≤ lam / (443 * (Numer.K:ℝ) * (ell L : ℝ)) * (63 / 128 / (e:ℝ) * ∑ s ∈ pairsXC B e, (1 / (s.2:ℝ) ^ 2)) := by
         apply mul_le_mul_of_nonneg_left _ hA
         exact mul_le_mul_of_nonneg_left hpairs (by positivity)

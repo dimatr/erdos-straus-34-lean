@@ -1,5 +1,9 @@
-import ErdosStraus.Mertens2
-import ErdosStraus.Mertens3
+module
+
+public import ErdosStraus.Mertens2
+public import ErdosStraus.Mertens3
+
+@[expose] public section
 /-!
 # Mertens' product with an exact head (§2069)
 
@@ -127,7 +131,7 @@ theorem inv_sq_tail5 (Q : ℕ) (hQ : 1 ≤ Q) : ∀ n : ℕ,
     linarith
 
 theorem inv_sq_tail5' (Q N : ℕ) (hQ : 1 ≤ Q) : ∑ q ∈ Ico (Q + 1) N, (1:ℝ) / ((q:ℝ) * q) ≤ 1 / Q := by
-  rcases le_or_lt N (Q + 1) with h | h
+  rcases le_or_gt N (Q + 1) with h | h
   · rw [Ico_eq_empty_of_le h, sum_empty]; positivity
   · obtain ⟨n, rfl⟩ : ∃ n, N = Q + 1 + n := ⟨N - (Q + 1), by omega⟩
     have := inv_sq_tail5 Q hQ n
@@ -273,7 +277,7 @@ theorem V_lower5 (z : ℕ) (hz : 101 ≤ z) :
   have hP0 : 0 < ∏ p ∈ primesLe 100, (1 - (1:ℝ) / p) := lt_of_lt_of_le (by norm_num) P0_ge
   -- the tail in logs
   have hlogT : ∑ p ∈ T, (-(1:ℝ) / p - ((1:ℝ) / p) ^ 2) ≤ Real.log (∏ p ∈ T, (1 - (1:ℝ) / p)) := by
-    rw [Real.log_prod _ _ (fun p hp => (hTpos p hp).ne')]
+    rw [Real.log_prod (fun p hp => (hTpos p hp).ne')]
     apply sum_le_sum; intro p hp
     have hp101 : (101:ℝ) ≤ p := by exact_mod_cast (show 101 ≤ p from (mem_filter.mp hp).2)
     have h := log_one_sub_ge3 (x := (1:ℝ) / p) (by positivity)

@@ -1,4 +1,8 @@
-import ErdosStraus.BoxA.StageM
+module
+
+public import ErdosStraus.BoxA.StageM
+
+@[expose] public section
 /-!
 # The headline statements: Theorem `thm:main` and Corollary `cor:ES`
 

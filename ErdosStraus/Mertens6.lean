@@ -1,5 +1,9 @@
-import ErdosStraus.Mertens5
-import ErdosStraus.Annealed.DivSumGain
+module
+
+public import ErdosStraus.Mertens5
+public import ErdosStraus.Annealed.DivSumGain
+
+@[expose] public section
 /-!
 # Mertens from below, with an exact head (Lemma `lem:mertlow`)
 
@@ -143,7 +147,7 @@ theorem log_div_sq_step1 (k : ℝ) (hk : 1 ≤ k) :
   have h1 : Real.log ((k + 1 + 1) / (k + 1)) ≤ (k + 1 + 1) / (k + 1) - 1 :=
     Real.log_le_sub_one_of_pos (by positivity)
   rw [Real.log_div (by positivity) (by positivity)] at h1
-  have e : (k + 1 + 1) / (k + 1) - 1 = 1 / (k + 1) := by field_simp
+  have e : (k + 1 + 1) / (k + 1) - 1 = 1 / (k + 1) := by field_simp <;> ring
   rw [e] at h1
   have h2 : k * (Real.log (k + 1 + 1) - Real.log (k + 1)) ≤ 1 := by
     have := mul_le_mul_of_nonneg_left h1 hk0.le
@@ -218,7 +222,7 @@ theorem mertens1_lower' (n : ℕ) (hn : 1 ≤ n) :
     have hp2 : (2:ℝ) ≤ p := by exact_mod_cast (mem_primesLe.mp hp).2.two_le
     have hp0 : (p:ℝ) ≠ 0 := by positivity
     have hp1 : (p:ℝ) - 1 ≠ 0 := by intro h; linarith
-    field_simp; ring
+    field_simp <;> ring
   rw [e] at h2
   have h4 : (n:ℝ) * (Real.log n - 1.81) ≤ n * ∑ p ∈ primesLe n, Real.log p / p := by nlinarith
   exact le_of_mul_le_mul_left h4 hnr
@@ -313,7 +317,7 @@ theorem tail_recip_lower (z : ℕ) (hz : 101 ≤ z) :
         have h := Real.log_le_sub_one_of_pos (show (0:ℝ) < ((k + 1 + 2 : ℕ) : ℝ) / (k + 2 : ℕ) by positivity)
         rw [Real.log_div (by positivity) (by positivity)] at h
         have : ((k + 1 + 2 : ℕ) : ℝ) / (k + 2 : ℕ) - 1 = 1 / ((k:ℝ) + 2) := by
-          push_cast; field_simp
+          push_cast; field_simp <;> ring
         linarith
       have hs := step_ineq hl0 hlk hle hd
       have hsq : (1 / ((k:ℝ) + 2)) ^ 2 ≤ 1 / ((k:ℝ) + 1) - 1 / (((k + 1 : ℕ) : ℝ) + 1) := by
@@ -415,7 +419,7 @@ theorem prod_one_add_ge (z : ℕ) (hz : 101 ≤ z) :
   -- `log Π_T(1 + 1/p) ≥ Σ_T 1/p − 0.51 Σ_T 1/p²`
   have hlog : ∑ p ∈ T, ((1:ℝ) / p - 0.51 * ((1:ℝ) / p) ^ 2)
       ≤ Real.log (∏ p ∈ T, (1 + 1 / (p:ℝ))) := by
-    rw [Real.log_prod _ _ (fun p hp => (hpos p hp).ne')]
+    rw [Real.log_prod (fun p hp => (hpos p hp).ne')]
     apply sum_le_sum; intro p hp
     have hp : (101:ℝ) ≤ p := by exact_mod_cast hT p hp
     apply log_one_add_ge' (by positivity)
@@ -450,7 +454,7 @@ theorem prod_one_add_ge (z : ℕ) (hz : 101 ≤ z) :
   have hl621 : l ≤ 4.621 := by rw [hl]; nlinarith
   have hratio : 0.95 * Real.log z ≤ 5.0618 * (Real.log z / l * 0.8726) := by
     have e : 5.0618 * (Real.log z / l * 0.8726) = (5.0618 * 0.8726 * Real.log z) / l := by
-      field_simp; ring
+      field_simp <;> ring
     rw [e, le_div_iff₀ hl0]
     nlinarith
   have hT0 : 0 ≤ Real.log z / l * Real.exp (-0.1361) := by positivity

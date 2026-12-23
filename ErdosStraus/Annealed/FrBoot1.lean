@@ -1,4 +1,8 @@
-import ErdosStraus.Annealed.FrClass2
+module
+
+public import ErdosStraus.Annealed.FrClass2
+
+@[expose] public section
 /-!
 # Numerical infrastructure for the level choice
 
@@ -25,7 +29,7 @@ theorem X4G (l : ℝ) (hl : 0 ≤ l) : (l ^ ((3:ℝ)/4)) ^ 4 = l ^ 3 := by
 omit [Numer] in
 /-- A product of primes `≤ y` is at most `4^y`. -/
 theorem prod_primes_le (y : ℕ) (S : Finset ℕ) (hS : S ⊆ Mertens.primesLe y) : ∏ p ∈ S, p ≤ 4 ^ y := by
-  refine le_trans (Nat.le_of_dvd (primorial_pos y) ?_) (primorial_le_4_pow y)
+  refine le_trans (Nat.le_of_dvd (primorial_pos y) ?_) (primorial_le_four_pow y)
   unfold primorial
   apply prod_dvd_prod_of_subset
   intro p hp
@@ -101,7 +105,7 @@ theorem core_realM {M : ℕ} {u a lN : ℝ} (hM : 1 ≤ M) (hu : 0 ≤ u) (hlN :
     have := pow_lt_pow_left₀ h (by positivity) (by norm_num : (4:ℕ) ≠ 0)
     linarith
   have hcX : cF M * X = X * m ^ 3 / (9.1 * M) := by
-    unfold cF; rw [← hm, ← hm4]; field_simp; ring
+    unfold cF; rw [← hm, ← hm4]; field_simp <;> ring
   have hcX' : cF M * X * M ≤ 8.89 / 9.1 * u ^ 3 := by
     rw [hcX, div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
     nlinarith

@@ -1,4 +1,8 @@
-import ErdosStraus.BoxA.CondOKF
+module
+
+public import ErdosStraus.BoxA.CondOKF
+
+@[expose] public section
 /-!
 # Full family, part 5: one triple per sieve event
 

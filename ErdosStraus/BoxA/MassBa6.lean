@@ -1,4 +1,8 @@
-import ErdosStraus.BoxA.MassBa5
+module
+
+public import ErdosStraus.BoxA.MassBa5
+
+@[expose] public section
 /-!
 # Box mass, part 6: `B_a` and `B_c` inside the union, and the union's mass
 
@@ -16,11 +20,11 @@ theorem triple_eta (τ : Triple) : (⟨τ.a, τ.c, τ.d⟩ : Triple) = τ := by 
 
 /-- An inverse of `r` mod `e` (any value when `e ≤ 1` or `(r, e) ≠ 1`). -/
 noncomputable def rhoInv (r e : ℕ) : ℕ :=
-  if h : 1 < e ∧ Nat.Coprime r e then Classical.choose (Nat.exists_mul_emod_eq_one_of_coprime h.2 h.1)
+  if h : 1 < e ∧ Nat.Coprime r e then Classical.choose (Nat.exists_mul_mod_eq_one_of_coprime h.2 h.1)
   else 1
 
 theorem rhoInv_spec {r e : ℕ} (he : 1 < e) (hr : Nat.Coprime r e) : r * rhoInv r e % e = 1 := by
-  unfold rhoInv; rw [dif_pos ⟨he, hr⟩]; exact Classical.choose_spec (Nat.exists_mul_emod_eq_one_of_coprime hr he)
+  unfold rhoInv; rw [dif_pos ⟨he, hr⟩]; exact (Classical.choose_spec (Nat.exists_mul_mod_eq_one_of_coprime hr he)).2
 
 theorem rhoInv_coprime {r e : ℕ} (hr : Nat.Coprime r e) : Nat.Coprime (rhoInv r e) e := by
   rcases Nat.lt_or_ge 1 e with he | he

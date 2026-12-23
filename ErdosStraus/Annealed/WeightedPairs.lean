@@ -1,7 +1,11 @@
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.NumberTheory.Harmonic.Bounds
-import ErdosStraus.Annealed.LatticeLower
-import ErdosStraus.Mass73
+module
+
+public import Mathlib.Data.Nat.Prime.Int
+public import Mathlib.NumberTheory.Harmonic.Bounds
+public import ErdosStraus.Annealed.LatticeLower
+public import ErdosStraus.Mass73
+
+@[expose] public section
 /-!
 # Weighted coprime pairs in one class (Task W; DESIGN §4, Lemma A (iv))
 
@@ -148,7 +152,7 @@ theorem W_split (A B e : ℕ) (hA : 1 ≤ A) (r : ℤ) :
           ((boxN A B).filter (fun p => (e:ℤ) ∣ (p.1:ℤ) + r * p.2 ∧ e.Coprime p.2 ∧
             g ∣ p.1 ∧ g ∣ p.2)).card := by
   set S := (boxN A B).filter (fun p => (e:ℤ) ∣ (p.1:ℤ) + r * p.2 ∧ e.Coprime p.2)
-  rw [← filter_card_add_filter_neg_card_eq_card (s := S) (fun p => Nat.gcd p.1 p.2 = 1)]
+  rw [← card_filter_add_card_filter_not (s := S) (fun p => Nat.gcd p.1 p.2 = 1)]
   apply Nat.add_le_add
   · apply card_le_card
     intro p hp
@@ -215,7 +219,7 @@ theorem W_bad_le (A B e g : ℕ) (he : 1 ≤ e) (hg : g.Prime) (hge : ¬ g ∣ e
       omega
     · exact Nat.Coprime.coprime_dvd_right (Nat.dvd_mul_left c' g) hce
   refine (card_le_card hsub).trans (card_image_le.trans ?_)
-  exact Nat.Ico_filter_coprime_le (a := e) (B / g) (B / g + 2) he
+  exact Nat.Ico_filter_coprime_le (a := e) (B / g) (B / g + 2) (by omega)
 
 /-! ## Real form -/
 
@@ -252,7 +256,7 @@ theorem bad_real (A B e g : ℕ) (he : 1 ≤ e) (hg : 1 ≤ g) :
     mul_le_mul (by linarith) (by linarith) (by positivity) (by positivity)
   have e1 : ((B:ℝ) / (g * e) + 3) * ((A:ℝ) / (g * e) + 1)
       = (A:ℝ) * B / ((g:ℝ) ^ 2 * (e:ℝ) ^ 2) + (3 * A + B) / (g * e) + 3 := by
-    field_simp; ring
+    field_simp <;> ring
   calc (Nat.totient e : ℝ) * ((((B / g + 2) / e : ℕ) : ℝ) + 1) * ((((A / (g * e)) : ℕ) : ℝ) + 1)
       = (Nat.totient e : ℝ) * (((((B / g + 2) / e : ℕ) : ℝ) + 1) * ((((A / (g * e)) : ℕ) : ℝ) + 1)) := by
         ring
@@ -265,7 +269,7 @@ theorem W_alg (φ A B e l : ℝ) (hA : A ≠ 0) (hB : B ≠ 0) (he : e ≠ 0) :
       + 3 * e ^ 2 / (2 * B)))
       = φ * (A * B / e ^ 2 * (1 / 2) - (A + B) / e - (3 * A + B) / e * (1 + l) - 6 * A)
         / (4 * A * B) := by
-  field_simp; ring
+  field_simp <;> ring
 
 /-- **Weighted coprime pairs in a class.**
 `Σ_{(a,c) ∈ box, gcd(a,c)=1, e ∣ a+rc} 1/(ac) ≥ (φ(e)/e²)(1/8 − errW A B e)`. -/
@@ -313,7 +317,7 @@ theorem W_weighted (A B e : ℕ) (r : ℤ) (hA : 1 ≤ A) (hB : 1 ≤ B) (he : 1
       ≤ Cop.card + ∑ g ∈ G, φr * ((A:ℝ) * B / ((g:ℝ) ^ 2 * (e:ℝ) ^ 2) + (3 * A + B) / (g * e) + 3) := by
     have h := (Nat.cast_le (α := ℝ)).mpr hnat
     push_cast at h
-    refine h.trans (add_le_add_left (sum_le_sum fun g hg => ?_) _)
+    refine h.trans (add_le_add_right (sum_le_sum fun g hg => ?_) _)
     have hg1 : 1 ≤ g := (mem_filter.mp hg).2.1.one_lt.le
     have := bad_real A B e g he hg1
     push_cast at this
@@ -333,7 +337,6 @@ theorem W_weighted (A B e : ℕ) (r : ℤ) (hA : 1 ≤ A) (hB : 1 ≤ B) (he : 1
       intro g hg
       have : (1:ℝ) ≤ g := by exact_mod_cast (mem_filter.mp hg).2.one_lt.le
       field_simp
-      ring
     rw [sum_congr rfl e1, sum_add_distrib, sum_add_distrib, ← mul_sum, ← mul_sum, sum_const,
       nsmul_eq_mul]
     have s1 := sum_inv_prime_sq_le (2 * A)
@@ -372,7 +375,7 @@ theorem W_weighted (A B e : ℕ) (r : ℤ) (hA : 1 ≤ A) (hB : 1 ≤ B) (he : 1
   have hcount : φr * ((A:ℝ) * B / (e:ℝ) ^ 2 * (1 / 2) - (A + B) / e - (3 * A + B) / e * (1 + lg2)
       - 6 * A) ≤ Cop.card := by
     have e2 : (B:ℝ) / e * ((A:ℝ) / e) - (B:ℝ) / e - (A:ℝ) / e
-        = (A:ℝ) * B / (e:ℝ) ^ 2 - (A + B) / e := by field_simp; ring
+        = (A:ℝ) * B / (e:ℝ) ^ 2 - (A + B) / e := by field_simp <;> ring
     rw [e2] at hmain
     have eq : φr * ((A:ℝ) * B / (e:ℝ) ^ 2 * (1 / 2) - (A + B) / e - (3 * A + B) / e * (1 + lg2)
         - 6 * A) = φr * ((A:ℝ) * B / (e:ℝ) ^ 2 - (A + B) / e)
@@ -406,10 +409,10 @@ theorem W_simple (A B e : ℕ) (r : ℤ) (hA : 1 ≤ A) (hB : 1 ≤ B) (he : 1 �
   have herr : errW A B e ≤ 1 / 2 ^ 20 := by
     unfold errW
     have t1 : (e:ℝ) * (A + B) / (4 * A * B) = (e:ℝ) / (4 * B) + (e:ℝ) / (4 * A) := by
-      field_simp; ring
+      field_simp <;> ring
     have t2 : (e:ℝ) * (3 * A + B) * (1 + lg2) / (4 * A * B)
         = 3 * ((e:ℝ) * (1 + lg2)) / (4 * B) + (e:ℝ) * (1 + lg2) / (4 * A) := by
-      field_simp; ring
+      field_simp <;> ring
     rw [t1, t2]
     have b1 : (e:ℝ) / (4 * B) ≤ 1 / 2 ^ 24 := by
       rw [div_le_iff₀ (by positivity)]; nlinarith

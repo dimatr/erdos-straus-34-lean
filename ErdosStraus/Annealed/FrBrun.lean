@@ -1,8 +1,12 @@
-import ErdosStraus.Annealed.AffineBrun2
-import ErdosStraus.Annealed.FrParams
-import ErdosStraus.MassB
-import ErdosStraus.Params73
-import ErdosStraus.Sieve5
+module
+
+public import ErdosStraus.Annealed.AffineBrun2
+public import ErdosStraus.Annealed.FrParams
+public import ErdosStraus.MassB
+public import ErdosStraus.Params73
+public import ErdosStraus.Sieve5
+
+@[expose] public section
 /-!
 # Brun's pure sieve along progressions at the free-order roughness `Q = QF L = 2^{128ℓ}`
 
@@ -52,7 +56,7 @@ theorem main_geF {V T l : ℝ} {ℓ : ℕ} (hl : l = ℓ) (hℓ : 10 ≤ ℓ)
     calc T ≤ 412 * (128 * l) ^ 2 := hT
       _ ≤ 1 / (293 * l) * (1 / 1024) * (2 ^ 41 * l ^ 3) := by
           rw [show 1 / (293 * l) * (1 / 1024) * (2 ^ 41 * l ^ 3) = (2 ^ 41 / (293 * 1024)) * l ^ 2 by
-            field_simp; ring]
+            field_simp <;> ring]
           have hp : 0 ≤ l ^ 2 := by positivity
           nlinarith
       _ ≤ 1 / (293 * l) * (1 / 1024) * 2 ^ (rB ℓ) := by gcongr

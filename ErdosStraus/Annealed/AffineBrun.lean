@@ -1,6 +1,10 @@
-import Mathlib.Data.Complex.ExponentialBounds
-import ErdosStraus.Brun
-import ErdosStraus.Rough73
+module
+
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import ErdosStraus.Brun
+public import ErdosStraus.Rough73
+
+@[expose] public section
 /-!
 # Brun's pure sieve on an affine sequence `u_m = A m + B`, `(A, B) = 1`
 

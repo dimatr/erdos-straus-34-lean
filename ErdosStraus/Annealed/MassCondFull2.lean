@@ -1,8 +1,12 @@
-import Mathlib.Data.Complex.ExponentialBounds
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.NumberTheory.Primorial
-import ErdosStraus.Annealed.CondPrune
+module
+
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Data.Nat.Prime.Int
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.NumberTheory.Primorial
+public import ErdosStraus.Annealed.CondPrune
+
+@[expose] public section
 /-!
 # M2: nested pruning of the conditional family (paper Lemma 5.5)
 

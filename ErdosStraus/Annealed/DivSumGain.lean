@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
-import ErdosStraus.Annealed.MertensUpper
-import ErdosStraus.Mertens2
-import ErdosStraus.Mertens3
+module
+
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+public import ErdosStraus.Annealed.MertensUpper
+public import ErdosStraus.Mertens2
+public import ErdosStraus.Mertens3
+
+@[expose] public section
 /-!
 # The truncated divisor sum (Rankin), for Lemma `lem:gain`
 
@@ -35,7 +39,7 @@ theorem step_ineq {α β s l : ℝ} (hl : 0 < l) (hα : l ≤ α) (hαβ : α �
   have hβ0 : 0 < β := lt_of_lt_of_le hα0 hαβ
   have h1 := Real.log_le_sub_one_of_pos (show 0 < β / α by positivity)
   rw [Real.log_div hβ0.ne' hα0.ne'] at h1
-  have e : β / α - 1 - (1 - α / β) = (β - α) ^ 2 / (α * β) := by field_simp; ring
+  have e : β / α - 1 - (1 - α / β) = (β - α) ^ 2 / (α * β) := by field_simp <;> ring
   have h2 : (β - α) ^ 2 / (α * β) ≤ s ^ 2 / l ^ 2 := by
     apply div_le_div₀ (sq_nonneg s) (pow_le_pow_left₀ (by linarith) hs 2) (by positivity)
     rw [sq]; exact mul_le_mul hα (hα.trans hαβ) hl.le hα0.le
@@ -99,7 +103,7 @@ theorem trunc_divsum (y E0 : ℝ) (hy : 2 ≤ y) (hE0 : 0 < E0) (S : Finset ℕ)
     have hlogT : Real.log E0 ≤ Real.log (∏ p ∈ T, (p:ℝ)) := Real.log_le_log hE0 hbig.le
     have hwT : ∏ p ∈ T, w p = Real.exp (σ * Real.log (∏ p ∈ T, (p:ℝ))) := by
       simp only [w]
-      rw [← Real.exp_sum, Real.log_prod _ _ (fun p hp => by linarith [hp2 p (mem_powerset.mp hT hp)]),
+      rw [← Real.exp_sum, Real.log_prod (fun p hp => by linarith [hp2 p (mem_powerset.mp hT hp)]),
         mul_sum]
     rw [prod_div_distrib, hwT, ← mul_div_assoc, ← Real.exp_add]
     apply div_le_div_of_nonneg_right _ hpos.le
@@ -141,13 +145,13 @@ theorem trunc_divsum (y E0 : ℝ) (hy : 2 ≤ y) (hE0 : 0 < E0) (S : Finset ℕ)
       have h2 : 1 + w p / p ≤ (1 + 1 / (p:ℝ)) * ((w p - 1) / p + 1) := by
         have hw := hw1 p hp
         rw [show (1 + 1 / (p:ℝ)) * ((w p - 1) / p + 1) = 1 + w p / p + (w p - 1) / p ^ 2 by
-          field_simp; ring]
+          field_simp <;> ring]
         have : 0 ≤ (w p - 1) / (p:ℝ) ^ 2 := div_nonneg (by linarith) (by positivity)
         linarith
       calc 1 + w p / p ≤ (1 + 1 / (p:ℝ)) * ((w p - 1) / p + 1) := h2
         _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
     calc ∏ p ∈ S, (1 + w p / p) ≤ ∏ p ∈ S, ((1 + 1 / (p:ℝ)) * Real.exp ((w p - 1) / p)) :=
-          prod_le_prod (fun p hp => by have := hp2 p hp; positivity) hpt
+          prod_le_prod₀ (fun p hp => by have := hp2 p hp; positivity) hpt
       _ = Pi1 * Real.exp (∑ p ∈ S, (w p - 1) / p) := by rw [prod_mul_distrib, Real.exp_sum]
       _ ≤ Pi1 * K := by
           apply mul_le_mul_of_nonneg_left _ (prod_nonneg fun p _ => by positivity)
@@ -161,7 +165,7 @@ theorem trunc_divsum (y E0 : ℝ) (hy : 2 ≤ y) (hE0 : 0 < E0) (S : Finset ℕ)
             rw [div_le_iff₀ hp0]
             have := hwe p hp
             calc w p - 1 ≤ (Real.exp 1.5 - 1) / (3 / 2) * (σ * Real.log p) := this
-              _ = (Real.exp 1.5 - 1) / (3 / 2) * σ * (Real.log p / p) * p := by field_simp; ring
+              _ = (Real.exp 1.5 - 1) / (3 / 2) * σ * (Real.log p / p) * p := by field_simp <;> ring
           have hsub : S ⊆ primesLe ⌊y⌋₊ := by
             intro p hp
             exact mem_primesLe.mpr ⟨Nat.le_floor (hS p hp).2, (hS p hp).1⟩
@@ -176,7 +180,7 @@ theorem trunc_divsum (y E0 : ℝ) (hy : 2 ≤ y) (hE0 : 0 < E0) (S : Finset ℕ)
             Real.log_le_log (by exact_mod_cast hY1) (Nat.floor_le (by linarith))
           have hfin : (Real.exp 1.5 - 1) / (3 / 2) * (σ * (Real.log y + Real.log 4))
               = (Real.exp 1.5 - 1) * (1 + Real.log 4 / Real.log y) := by
-            rw [hσ]; field_simp; ring
+            rw [hσ]; field_simp <;> ring
           have hσS : σ * ∑ p ∈ S, Real.log p / p ≤ σ * (Real.log y + Real.log 4) := by
             apply mul_le_mul_of_nonneg_left _ hσ0.le; linarith
           calc ∑ p ∈ S, (w p - 1) / p ≤ (Real.exp 1.5 - 1) / (3 / 2) * σ * ∑ p ∈ S, Real.log p / p := hS1

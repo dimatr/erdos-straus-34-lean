@@ -1,5 +1,9 @@
-import ErdosStraus.Annealed.EvGasPolymer
-import ErdosStraus.KP
+module
+
+public import ErdosStraus.Annealed.EvGasPolymer
+public import ErdosStraus.KP
+
+@[expose] public section
 /-!
 # Reducing the `Ev` gas hypothesis to polymer sums (R1/R2)
 
@@ -32,7 +36,7 @@ theorem famZ_le_exp (U : Finset VtxE) (w : Finset VtxE → ℝ) (hw : ∀ C, 0 �
   have h2 : ∑ F ∈ (PsetE U).powerset, ∏ C ∈ F, w C = ∏ C ∈ PsetE U, (w C + 1) := by
     rw [prod_add]; simp
   have h3 : ∏ C ∈ PsetE U, (w C + 1) ≤ ∏ C ∈ PsetE U, Real.exp (w C) :=
-    prod_le_prod (fun C _ => by linarith [hw C]) (fun C _ => by linarith [Real.add_one_le_exp (w C)])
+    prod_le_prod₀ (fun C _ => by linarith [hw C]) (fun C _ => by linarith [Real.add_one_le_exp (w C)])
   rw [← Real.exp_sum] at h3
   linarith
 

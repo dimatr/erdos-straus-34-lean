@@ -1,6 +1,10 @@
-import ErdosStraus.Conditional
-import ErdosStraus.Mertens5
-import ErdosStraus.Rough73
+module
+
+public import ErdosStraus.Conditional
+public import ErdosStraus.Mertens5
+public import ErdosStraus.Rough73
+
+@[expose] public section
 /-!
 # Brun parameters with the exact Mertens head (§2069)
 

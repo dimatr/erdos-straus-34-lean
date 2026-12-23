@@ -1,5 +1,9 @@
-import ErdosStraus.KeyLemmaB
-import ErdosStraus.BoxA.CurveSum
+module
+
+public import ErdosStraus.KeyLemmaB
+public import ErdosStraus.BoxA.CurveSum
+
+@[expose] public section
 /-!
 # Arithmetic of the region `a ≥ A₀`, `Y ≤ c, d < C₀`
 

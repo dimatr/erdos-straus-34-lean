@@ -1,11 +1,15 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Data.Rat.BigOperators
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import ErdosStraus.Transfer
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Data.Rat.BigOperators
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import ErdosStraus.Transfer
+
+@[expose] public section
 /-!
 # Coefficient sums, the truncation tail, and threshold arithmetic
 

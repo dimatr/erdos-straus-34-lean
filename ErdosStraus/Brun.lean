@@ -1,8 +1,12 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Nat.Squarefree
-import ErdosStraus.Defs
-import ErdosStraus.Mertens
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Nat.Squarefree
+public import ErdosStraus.Defs
+public import ErdosStraus.Mertens
+
+@[expose] public section
 /-!
 # Brun's pure sieve: the combinatorial ingredients
 
@@ -59,7 +63,7 @@ theorem bonferroni {α : Type*} [DecidableEq α] (T : Finset α) (r : ℕ) (hr :
     ∑ S ∈ T.powerset.filter (fun S => S.card ≤ r), (-1:ℝ) ^ S.card ≤ if T = ∅ then 1 else 0 := by
   rw [sum_filter]
   have h := sum_powerset_apply_card (fun k => if k ≤ r then (-1:ℝ) ^ k else 0) (x := T)
-  simp only at h
+  try simp only at h
   rw [h]
   simp only [nsmul_eq_mul]
   change fb T.card r ≤ _

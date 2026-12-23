@@ -1,5 +1,9 @@
-import Mathlib.Data.Complex.ExponentialBounds
-import ErdosStraus.Annealed.FrShape
+module
+
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import ErdosStraus.Annealed.FrShape
+
+@[expose] public section
 /-!
 # Free-order Fubini: tuples, relabelling, averaging (design notes §6c, steps 1–3)
 
@@ -313,7 +317,7 @@ theorem one_add_pow_pairs_le {lam : ℝ} (hl0 : 0 ≤ lam) (hlm : lam * (m + 1) 
   have hb : (1 + lam) ^ (m + 1) ≤ 4 := by
     calc (1 + lam) ^ (m + 1) ≤ Real.exp lam ^ (m + 1) :=
           pow_le_pow_left₀ (by linarith) (by linarith [Real.add_one_le_exp lam]) _
-      _ = Real.exp (((m + 1 : ℕ) : ℝ) * lam) := (Real.exp_nat_mul lam (m + 1)).symm
+      _ = Real.exp (((m + 1 : ℕ) : ℝ) * lam) := (Real.exp_nat_mul (m + 1) lam).symm
       _ ≤ Real.exp 1 := Real.exp_le_exp.mpr (by push_cast; linarith)
       _ ≤ 4 := by linarith [Real.exp_one_lt_d9]
   have hsq : ((1 + lam) ^ (pairsP m).card) ^ 2 ≤ ((2:ℝ) ^ m) ^ 2 := by

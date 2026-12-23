@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+
+@[expose] public section
 /-!
 # Kotecký–Preiss for real activities, by Dobrushin's induction
 
@@ -212,7 +216,7 @@ theorem all_Qp (hc : ∀ γ, 0 ≤ c γ)
     have hstep : ∀ γ ∈ Λ, |ZL G w Λ - ZL G w (Λ.erase γ)| ≤ (1 - Real.exp (-c γ)) * ZL G w (Λ.erase γ) := by
       intro γ hγ
       set M := Λ.erase γ
-      have hH : ∀ Λ' ⊆ M, Qp G w c Λ' := fun Λ' h => ih Λ' (HasSubset.Subset.trans_ssubset h (erase_ssubset hγ))
+      have hH : ∀ Λ' ⊆ M, Qp G w c Λ' := fun Λ' h => ih Λ' (Finset.ssubset_of_subset_of_ssubset h (erase_ssubset hγ))
       have hZM : 0 < ZL G w M := (hH M subset_rfl).1
       have hrec := ZL_insert' G w hγ
       rw [filter_eq_sdiff M γ (notMem_erase γ Λ)] at hrec

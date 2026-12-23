@@ -1,4 +1,8 @@
-import ErdosStraus.BoxA.FamF
+module
+
+public import ErdosStraus.BoxA.FamF
+
+@[expose] public section
 /-!
 # Full family, part 7: the class bound through any `CondOKF` family with enough mass
 

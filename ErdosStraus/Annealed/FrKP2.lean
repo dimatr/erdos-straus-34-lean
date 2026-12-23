@@ -1,8 +1,12 @@
-import ErdosStraus.Annealed.FrFubD
-import ErdosStraus.Annealed.EvSite2
-import ErdosStraus.Annealed.FrDefs
-import ErdosStraus.Annealed.FrNum2
-import ErdosStraus.Annealed.FrSums
+module
+
+public import ErdosStraus.Annealed.FrFubD
+public import ErdosStraus.Annealed.EvSite2
+public import ErdosStraus.Annealed.FrDefs
+public import ErdosStraus.Annealed.FrNum2
+public import ErdosStraus.Annealed.FrSums
+
+@[expose] public section
 /-!
 # Prop 6.4 analogue for the conditional family at the free-order parameters, `ℓ ≥ 24`
 

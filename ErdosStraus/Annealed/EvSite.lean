@@ -1,5 +1,9 @@
-import Mathlib.Data.Nat.Squarefree
-import ErdosStraus.Annealed.EvGasPolymer
+module
+
+public import Mathlib.Data.Nat.Squarefree
+public import ErdosStraus.Annealed.EvGasPolymer
+
+@[expose] public section
 /-!
 # Abstract events: key-lemma and forced-uniqueness hypotheses, link factor, good sets, weights
 

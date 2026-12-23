@@ -1,7 +1,11 @@
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.NumberTheory.Harmonic.Bounds
-import ErdosStraus.Params73
-import ErdosStraus.Region5
+module
+
+public import Mathlib.Data.Nat.Prime.Int
+public import Mathlib.NumberTheory.Harmonic.Bounds
+public import ErdosStraus.Params73
+public import ErdosStraus.Region5
+
+@[expose] public section
 /-!
 # Helpers for the scale conditions
 

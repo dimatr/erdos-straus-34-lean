@@ -1,8 +1,12 @@
-import ErdosStraus.Annealed.EvCRT
-import ErdosStraus.Annealed.EvGas
-import ErdosStraus.Annealed.EvSite2
-import ErdosStraus.Mass73
-import ErdosStraus.Mertens
+module
+
+public import ErdosStraus.Annealed.EvCRT
+public import ErdosStraus.Annealed.EvGas
+public import ErdosStraus.Annealed.EvSite2
+public import ErdosStraus.Mass73
+public import ErdosStraus.Mertens
+
+@[expose] public section
 /-!
 # Glue for the per-class count bound: heredity, size
 

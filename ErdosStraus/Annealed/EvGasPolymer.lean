@@ -1,5 +1,9 @@
-import ErdosStraus.Annealed.EvCRT
-import ErdosStraus.Annealed.EvGas
+module
+
+public import ErdosStraus.Annealed.EvCRT
+public import ErdosStraus.Annealed.EvGas
+
+@[expose] public section
 /-!
 # The two-copy gas over `Ev` as a polymer gas
 
@@ -165,7 +169,7 @@ theorem WtEv_mul (hv : ∀ t ∈ fam, t.Valid) (k : ℕ) (y z : ℝ)
       rw [pow_add, pow_add]
       have : (cntE (modME fam) (A ∪ B) : ℝ) = cntE (modME fam) A * cntE (modME fam) B / modME fam := by
         field_simp; linarith
-      rw [this]; field_simp; ring
+      rw [this]; field_simp <;> ring
     · have hAB : ¬ (A ∪ B ⊆ UgE fam ∧ IndepVE (A ∪ B) ∧ SmallE k (A ∪ B)) := by
         rintro ⟨h1, h2, h3⟩
         exact hB ⟨subset_union_right.trans h1, ((indep_union h).mp h2).2, ((small_union h).mp h3).2⟩
@@ -181,7 +185,7 @@ theorem WtEv_empty (hv : ∀ t ∈ fam, t.Valid) (k : ℕ) (y z : ℝ) :
   unfold WtEv
   rw [if_pos ⟨empty_subset _, by simp [IndepVE], by simp [SmallE]⟩]
   simp [nCE, cntE]
-  field_simp
+  exact_mod_cast hM.ne'
 
 /-- **Polymer representation (§73.5(iv)) for the two-copy gas.** -/
 theorem polymer_rep (hv : ∀ t ∈ fam, t.Valid) (k : ℕ) (y z : ℝ) :

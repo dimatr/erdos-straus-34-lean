@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 /-!
 # Box region `B_a`, part 5: the arithmetic of injectivity
 

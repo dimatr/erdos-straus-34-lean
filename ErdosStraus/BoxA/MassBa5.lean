@@ -1,4 +1,8 @@
-import ErdosStraus.BoxA.MassBa4
+module
+
+public import ErdosStraus.BoxA.MassBa4
+
+@[expose] public section
 /-!
 # Wide regions: one scale box
 

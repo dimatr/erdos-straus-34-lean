@@ -1,7 +1,11 @@
-import Mathlib.NumberTheory.EulerProduct.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.Nat.Totient
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.NumberTheory.EulerProduct.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 /-!
 # Euler products over `S`-factored numbers
 
@@ -74,7 +78,7 @@ theorem sum_isqrt_le (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime) (F : Finset �
       exact summable_geometric_of_lt_one (hr p hp).1 (by linarith [(hr p hp).2]))
   refine h.trans ?_
   rw [← prod_const]
-  apply prod_le_prod (fun p hp => tsum_nonneg (fun n => by positivity))
+  apply prod_le_prod₀ (fun p hp => tsum_nonneg (fun n => by positivity))
   intro p hp
   have hp := hS p hp
   simp only [hgeo p hp]

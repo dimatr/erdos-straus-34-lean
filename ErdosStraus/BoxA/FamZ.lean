@@ -1,6 +1,10 @@
-import ErdosStraus.BoxA.ClassKZ
-import ErdosStraus.BoxA.InjW
-import ErdosStraus.BoxA.MassW
+module
+
+public import ErdosStraus.BoxA.ClassKZ
+public import ErdosStraus.BoxA.InjW
+public import ErdosStraus.BoxA.MassW
+
+@[expose] public section
 /-!
 # Wide boxes, part 3: the deduplicated full family with the wide core `F0 ∪ W_a ∪ W_c`
 
@@ -216,11 +220,11 @@ theorem union_algZ (L3 K l lam S F0 Wa Wc : ℝ) (hL3 : 0 ≤ L3) (hK : 0 < K) (
   have hT0 : 0 ≤ T := by
     rw [hT]; exact div_nonneg (mul_nonneg (mul_nonneg hL3 (by linarith)) hS) (by positivity)
   have eF : L3 * lam / (187900 * K * l) * S = T / 187900 := by
-    rw [hT]; field_simp; left; ring
+    rw [hT]; field_simp
   have eC : L3 * lam / (102000 * K * l) * S = T / 102000 := by
-    rw [hT]; field_simp; left; ring
+    rw [hT]; field_simp
   have eB : L3 / 60 * (lam / (443 * K * l) * (1953 / 32768) * S) = 1953 / 870973440 * T := by
-    rw [hT]; field_simp; ring
+    rw [hT]; field_simp <;> ring
   rw [eF] at h1
   rw [eB] at h2 h3
   rw [eC]
@@ -305,9 +309,9 @@ theorem mass_algZ {L3 K ℓ S e μ : ℝ} (hL3 : 0 ≤ L3) (hK : 0 < K) (hℓ : 
   have hX0 : 0 ≤ L3 / K := by positivity
   have e1 : L3 / (102000 * K * ℓ) * (0.6 * (ℓ * 0.6931471803))
       = L3 / K * (0.6 * 0.6931471803 / 102000) := by
-    field_simp; ring
+    field_simp <;> ring
   have e2 : L3 / (2 ^ 37 * K * (1 / 2 ^ 19)) = L3 / K * (1 / 2 ^ 18) := by
-    field_simp; ring
+    field_simp <;> ring
   have hc : (1:ℝ) / 2 ^ 18 ≤ (1 - 1 / 2 ^ 30) * (0.6 * 0.6931471803 / 102000) := by
     norm_num
   have h1e : (0:ℝ) ≤ 1 - 1 / 2 ^ 30 := by norm_num

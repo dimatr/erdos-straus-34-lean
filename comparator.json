@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ErdosStraus34.thm_main",
+    "ErdosStraus34.thm_A",
+    "ErdosStraus34.thm_main_gen",
+    "ErdosStraus34.thm_main_59",
+    "ErdosStraus34.thm_main_39",
+    "ErdosStraus34.cor_ES",
+    "ErdosStraus34.cor_ES_59",
+    "ErdosStraus34.cor_ES_68",
+    "ErdosStraus34.cor_ES_77",
+    "ErdosStraus34.barrier"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

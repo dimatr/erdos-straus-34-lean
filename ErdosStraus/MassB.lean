@@ -1,5 +1,9 @@
-import ErdosStraus.Mertens2
-import ErdosStraus.Rough73
+module
+
+public import ErdosStraus.Mertens2
+public import ErdosStraus.Rough73
+
+@[expose] public section
 /-!
 # The Brun tail product with the sharp Mertens bound (§2064)
 
@@ -42,7 +46,7 @@ theorem prod_two_le2 (m Q : ℕ) (hQ : 2 ≤ Q) (hlQ : 139 ≤ Real.log Q) :
   have hlq : 0 < Real.log Q / Real.log 2 := div_pos (by linarith) (Real.log_pos (by norm_num))
   calc ∏ p ∈ Mertens.primesLe Q, (1 + 2 * gg m p)
       ≤ ∏ p ∈ Mertens.primesLe Q, Real.exp (2 * ((1:ℝ) / p)) := by
-        apply prod_le_prod
+        apply prod_le_prod₀
         · intro p _; linarith [(gg_bounds m p).1]
         · intro p _
           have := Real.add_one_le_exp (2 * ((1:ℝ) / p))

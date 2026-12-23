@@ -1,7 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Complex.ExponentialBounds
-import Mathlib.Data.Nat.Squarefree
-import ErdosStraus.Mertens
+module
+
+public import Mathlib.Data.Nat.Prime.Factorial
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Data.Nat.Squarefree
+public import ErdosStraus.Mertens
+
+@[expose] public section
 /-!
 # Legendre and Stirling, for Mertens' first theorem from below
 
@@ -31,13 +36,13 @@ theorem log_factorial_ge (n : ℕ) : (n:ℝ) * Real.log n - n ≤ Real.log (n.fa
 /-- `n! = Π_{p ≤ n} p^{v_p(n!)}`. -/
 theorem factorial_eq_prod (n : ℕ) :
     n.factorial = ∏ p ∈ primesLe n, p ^ (n.factorial.factorization p) := by
-  conv_lhs => rw [← Nat.factorization_prod_pow_eq_self (Nat.factorial_ne_zero n)]
+  conv_lhs => rw [← Nat.prod_factorization_pow_eq_self (Nat.factorial_ne_zero n)]
   apply Finsupp.prod_of_support_subset
   · intro p hp
     rw [Nat.support_factorization] at hp
     have hpp := Nat.prime_of_mem_primeFactors hp
     have hd := Nat.dvd_of_mem_primeFactors hp
-    exact mem_primesLe.mpr ⟨(hpp.dvd_factorial).mp hd, hpp⟩
+    exact mem_primesLe.mpr ⟨(Nat.Prime.dvd_factorial hpp).mp hd, hpp⟩
   · intro p _; simp
 
 /-- **Legendre, upper bound:** `log n! ≤ Σ_{p ≤ n} (n/(p−1)) log p`. -/

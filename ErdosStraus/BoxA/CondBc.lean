@@ -1,4 +1,8 @@
-import ErdosStraus.BoxA.CondBa
+module
+
+public import ErdosStraus.BoxA.CondBa
+
+@[expose] public section
 /-!
 # Box region `B_c`, the mirror of `B_a`
 
@@ -19,6 +23,7 @@ def swapT (t : Triple) : Triple := ⟨t.c, t.a, t.d⟩
 
 @[simp] theorem swapT_a (t : Triple) : (swapT t).a = t.c := rfl
 @[simp] theorem swapT_c (t : Triple) : (swapT t).c = t.a := rfl
+@[simp] theorem swapT_d (t : Triple) : (swapT t).d = t.d := rfl
 
 theorem swapT_u (t : Triple) : (swapT t).u = t.u := by
   unfold Triple.u swapT; simp only; ring_nf

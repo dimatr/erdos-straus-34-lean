@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Complex.ExponentialBounds
-import Mathlib.Data.Nat.Squarefree
-import ErdosStraus.Mertens
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Data.Nat.Squarefree
+public import ErdosStraus.Mertens
+
+@[expose] public section
 /-!
 # Second-order terms for Mertens' product (§2065)
 

@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # Build and check the Lean 4 formalization of
-# "The exponent 3/4 for the exceptional sets of the equations K/n = 1/x+1/y+1/z" (D. Trybushnyi, 2026, arXiv:2611.14167v2):
+# "The exponent 3/4 for the exceptional sets of the equations K/n = 1/x+1/y+1/z" (D. Trybushnyi, 2026, arXiv:2611.14167v3):
 # a complete formal proof of Theorem 1.1, E_K(N) <= N exp(-((log N)^3/K)^{1/4}/220) for N >= 2^{2^77} and
-# 4 <= K <= (log N)^3/2^72, of Theorem E.1 (the constant 1/(9.7 M^{1/4}) for every M >= 2^18 K in its range),
-# of Corollary E.2 (K = 4) and of Proposition 9.1. Start reading at
-# ImprovedStatementAudit.lean (the statements from Mathlib definitions only), then README.md.
+# 4 <= K <= (log N)^3/2^72, of Theorem 8.3 (Theorem A: the constant 1/(9.7 M^{1/4}) for every M >= 2^18 K in its
+# range), of Remark D.5, of Corollary D.4 (K = 4) and of Proposition 9.1. Start reading at Challenge.lean
+# (the statements from Mathlib definitions only), then README.md.
 #
 #   ./compile.sh                  toolchain, Mathlib cache, build, axiom audits, source scan
-#   ./compile.sh --lean4checker   ... + kernel replay of every project module (lean4checker)
-#   ./compile.sh --fresh          ... + lean4checker --fresh: replay of the whole environment, Mathlib included
+#   ./compile.sh --lean4checker   ... + kernel replay of every project module (the toolchain's leanchecker)
+#   ./compile.sh --comparator     ... + Comparator: Solution against Challenge, replayed by Lean's kernel,
+#                                     con-ron and NanoDa, as the Palomar registry does (needs bwrap)
 #   ./compile.sh --all            all of the above
 #   ./compile.sh --no-cache       build Mathlib from source instead of downloading its cache (hours)
 #
@@ -18,14 +19,14 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ROOT=$(pwd)
 
-L4C=0; FRESH=0; CACHE=1
+L4C=0; COMP=0; CACHE=1
 for a in "$@"; do
   case "$a" in
     --lean4checker) L4C=1 ;;
-    --fresh) FRESH=1 ;;
-    --all) L4C=1; FRESH=1 ;;
+    --comparator) COMP=1 ;;
+    --all) L4C=1; COMP=1 ;;
     --no-cache) CACHE=0 ;;
-    -h|--help) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown option: $a (see --help)" >&2; exit 2 ;;
   esac
 done
@@ -50,7 +51,7 @@ lean --version            # elan installs the toolchain of ./lean-toolchain on f
 lake --version
 
 # ---------------------------------------------------------------------------------------------- Mathlib
-step "Dependencies (Mathlib v4.22.0, pinned in lake-manifest.json)"
+step "Dependencies (Mathlib v4.37.1, pinned in lake-manifest.json)"
 if [ "$CACHE" = 1 ]; then
   lake exe cache get 2>&1 | tee "$LOG/cache.log" | tail -n 5 \
     || echo "warning: the Mathlib cache could not be fetched; Mathlib will be compiled (hours)"
@@ -62,18 +63,20 @@ fi
 step "Build (lake build)"
 NMOD=$(find ErdosStraus -name '*.lean' | wc -l | tr -d ' ')
 echo "$NMOD project modules"
-lake build 2>&1 | tee "$LOG/build.log" | grep --line-buffered -E 'Built ErdosStraus|^✖|^error|Build completed' || true
+lake build 2>&1 | tee "$LOG/build.log" | grep --line-buffered -E 'Built (ErdosStraus|Challenge|Solution)|^✖|^error|Build completed' || true
 grep -q 'Build completed successfully' "$LOG/build.log" || die "lake build failed, see logs/build.log"
-if grep -q "declaration uses 'sorry'" "$LOG/build.log"; then die "a declaration uses sorry (logs/build.log)"; fi
+# Challenge.lean states the headline results with deliberate `sorry`; nothing else may use it.
+if grep -E "declaration uses .sorry." "$LOG/build.log" | grep -qv '^warning: Challenge.lean:'; then
+  die "a declaration outside Challenge.lean uses sorry (logs/build.log)"; fi
 OK+=("build: $NMOD modules")
 
 # ---------------------------------------------------------------------------------------------- source scan
 step "Source scan"
 if grep -rnwE 'sorry|admit|native_decide|implemented_by|unsafe|axiom|extern' \
-     --include='*.lean' ErdosStraus ImprovedStatementAudit.lean > "$LOG/scan.log"; then
+     --include='*.lean' ErdosStraus Solution.lean ImprovedStatementAudit.lean > "$LOG/scan.log"; then
   cat "$LOG/scan.log"; die "forbidden token in the sources (logs/scan.log)"
 fi
-echo "no sorry, admit, native_decide, implemented_by, unsafe, axiom or extern"
+echo "no sorry, admit, native_decide, implemented_by, unsafe, axiom or extern (Challenge.lean excepted: statements only)"
 OK+=("source scan: clean")
 
 # ---------------------------------------------------------------------------------------------- audit file
@@ -130,36 +133,26 @@ echo "$NDECL declarations in $NOKM modules, all within {propext, Classical.choic
 OK+=("axiom audit: $NDECL declarations in $NOKM modules")
 
 # ---------------------------------------------------------------------------------------------- lean4checker
-L4CBIN="$WORK/lean4checker/.lake/build/bin/lean4checker"
-if [ "$L4C" = 1 ] || [ "$FRESH" = 1 ]; then
-  step "lean4checker (v4.22.0)"
-  if [ ! -x "$L4CBIN" ]; then
-    rm -rf "$WORK/lean4checker"
-    git -c advice.detachedHead=false clone -q --depth 1 -b v4.22.0 https://github.com/leanprover/lean4checker "$WORK/lean4checker"
-    cp lean-toolchain "$WORK/lean4checker/lean-toolchain"
-    (cd "$WORK/lean4checker" && lake build lean4checker > "$LOG/lean4checker-build.log" 2>&1) \
-      || die "could not build lean4checker (logs/lean4checker-build.log)"
-  fi
-fi
+L4CBIN="$(lean --print-prefix)/bin/leanchecker"
 if [ "$L4C" = 1 ]; then
-  step "lean4checker: kernel replay of every project module"
+  step "leanchecker: kernel replay of every project module"
+  [ -x "$L4CBIN" ] || die "the toolchain does not bundle leanchecker"
   : > "$LOG/lean4checker.log"; n=0
-  for m in $MODS; do
-    n=$((n+1)); printf '\r  [%d/%d] %-60s' "$n" "$NMOD" "$m"
-    lake env "$L4CBIN" "$m" >> "$LOG/lean4checker.log" 2>&1 || { echo; die "lean4checker failed on $m (logs/lean4checker.log)"; }
+  for m in $MODS Solution; do
+    n=$((n+1)); printf '\r  [%d/%d] %-60s' "$n" "$((NMOD+1))" "$m"
+    lake env "$L4CBIN" "$m" >> "$LOG/lean4checker.log" 2>&1 || { echo; die "leanchecker failed on $m (logs/lean4checker.log)"; }
   done
   echo
-  OK+=("lean4checker: $NMOD modules replayed")
+  OK+=("leanchecker: $NMOD modules and Solution replayed")
 fi
-if [ "$FRESH" = 1 ]; then
-  step "lean4checker --fresh: the whole environment, Mathlib included (about 30 min)"
-  mkdir -p "$WORK/lib"
-  { for m in $MODS; do echo "import $m"; done; } > "$WORK/KbAll.lean"
-  lake env lean -o "$WORK/lib/KbAll.olean" "$WORK/KbAll.lean" || die "could not compile the root module"
-  LP=$(lake env printenv LEAN_PATH)
-  LEAN_PATH="$WORK/lib:$LP" "$L4CBIN" --fresh KbAll > "$LOG/fresh.log" 2>&1 \
-    || { tail -n 20 "$LOG/fresh.log"; die "lean4checker --fresh failed (logs/fresh.log)"; }
-  OK+=("lean4checker --fresh: whole environment replayed")
+
+# ---------------------------------------------------------------------------------------------- comparator
+if [ "$COMP" = 1 ]; then
+  step "Comparator: Solution against Challenge (Lean kernel, con-ron, NanoDa)"
+  bash scripts/verify-comparator.sh > "$LOG/comparator.log" 2>&1 || { tail -n 30 "$LOG/comparator.log"; die "comparator failed (logs/comparator.log)"; }
+  grep -E 'kernel accepts|Your solution is okay' "$LOG/comparator.log" | sed 's/^/  /'
+  grep -q 'Your solution is okay' "$LOG/comparator.log" || die "comparator did not accept (logs/comparator.log)"
+  OK+=("comparator: Solution matches Challenge, accepted by Lean's kernel, con-ron and NanoDa")
 fi
 
 # ---------------------------------------------------------------------------------------------- summary

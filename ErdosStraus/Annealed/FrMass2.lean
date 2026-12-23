@@ -1,6 +1,10 @@
-import ErdosStraus.Annealed.ClassBound
-import ErdosStraus.Annealed.DivSumPhi
-import ErdosStraus.Annealed.FrMass
+module
+
+public import ErdosStraus.Annealed.ClassBound
+public import ErdosStraus.Annealed.DivSumPhi
+public import ErdosStraus.Annealed.FrMass
+
+@[expose] public section
 /-!
 # Mass algebra and `CondOK` at the free-order parameters
 

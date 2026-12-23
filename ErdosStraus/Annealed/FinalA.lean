@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Nat.GCD.BigOperators
-import Mathlib.NumberTheory.Primorial
-import ErdosStraus.Gas
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Nat.GCD.BigOperators
+public import Mathlib.NumberTheory.Primorial
+public import ErdosStraus.Gas
+
+@[expose] public section
 /-!
 # Scaling a representation, and `E` as a count
 

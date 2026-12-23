@@ -1,7 +1,11 @@
-import ErdosStraus.Annealed.AffineBrun
-import ErdosStraus.KeyLemma
-import ErdosStraus.Omega73
-import ErdosStraus.Sieve73
+module
+
+public import ErdosStraus.Annealed.AffineBrun
+public import ErdosStraus.KeyLemma
+public import ErdosStraus.Omega73
+public import ErdosStraus.Sieve73
+
+@[expose] public section
 /-!
 # Good values of an affine sequence: the counts (S) and (W)
 

@@ -1,5 +1,9 @@
-import Mathlib.NumberTheory.SmoothNumbers
-import ErdosStraus.Annealed.FinalA
+module
+
+public import Mathlib.NumberTheory.SmoothNumbers
+public import ErdosStraus.Annealed.FinalA
+
+@[expose] public section
 /-!
 # Uniform `K`: the divisor reduction
 

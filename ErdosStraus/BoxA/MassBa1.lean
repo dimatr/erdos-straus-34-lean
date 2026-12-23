@@ -1,4 +1,8 @@
-import ErdosStraus.Annealed.WeightedPairs
+module
+
+public import ErdosStraus.Annealed.WeightedPairs
+
+@[expose] public section
 /-!
 # Box mass, part 1: residues coprime to `c`, summed over `c` coprime to `e`
 
@@ -127,7 +131,7 @@ theorem badXC_real (B e g : ℕ) (hg : 1 ≤ g) (he : 1 ≤ e) :
           push_cast; linarith
   have hq2 : ((B:ℝ) / g + 2) / e + 1 ≤ (B:ℝ) / (g * e) + 3 := by
     have : 2 / (e:ℝ) ≤ 2 := by rw [div_le_iff₀ (by linarith)]; linarith
-    have e1 : ((B:ℝ) / g + 2) / e = (B:ℝ) / (g * e) + 2 / e := by field_simp; ring
+    have e1 : ((B:ℝ) / g + 2) / e = (B:ℝ) / (g * e) + 2 / e := by field_simp <;> ring
     linarith
   have hphi : (0:ℝ) ≤ Nat.totient e := Nat.cast_nonneg _
   have hB0 : (0:ℝ) ≤ (B:ℝ) / g := by positivity
@@ -140,7 +144,7 @@ theorem badXC_real (B e g : ℕ) (hg : 1 ≤ g) (he : 1 ≤ e) :
         apply mul_le_mul_of_nonneg_left _ hphi
         linarith
     _ = (Nat.totient e : ℝ) * ((B:ℝ) ^ 2 / ((g:ℝ) ^ 2 * e) + 3 * B / g) := by
-        field_simp; ring
+        field_simp <;> ring
 
 /-- **Coprime pairs, counted.** -/
 theorem pairsXC_card_ge (B e : ℕ) (hB : 1 ≤ B) (he : 1 ≤ e) :
@@ -174,7 +178,7 @@ theorem pairsXC_card_ge (B e : ℕ) (hB : 1 ≤ B) (he : 1 ≤ e) :
       have := badXC_real B e g hg1 he
       have hgr : (0:ℝ) < g := by exact_mod_cast hg1
       calc ((badXC B e g).card : ℝ) ≤ (Nat.totient e : ℝ) * ((B:ℝ) ^ 2 / ((g:ℝ) ^ 2 * e) + 3 * B / g) := this
-        _ = _ := by congr 1; field_simp; ring
+        _ = _ := by congr 1; field_simp <;> ring
     have hs2 := sum_inv_prime_sq_le (2 * B)
     have hs1 := sum_inv_prime_le (2 * B)
     have hBe : (0:ℝ) ≤ (B:ℝ) ^ 2 / e := by positivity
@@ -228,10 +232,10 @@ theorem pairsXC_inv_sq (B e : ℕ) (hB : 1 ≤ B) (he : 1 ≤ e)
       mul_le_mul_of_nonneg_left hbig (by linarith)
     have h2 : (B:ℝ) / e ≤ B := div_le_self (by linarith) her
     have e1 : ((B:ℝ) - 1) * ((B:ℝ) / e - 1) = (B:ℝ) ^ 2 / e - (B:ℝ) / e - B + 1 := by
-      field_simp; ring
+      field_simp <;> ring
     have e2 : (B:ℝ) ^ 2 / (2 * e) = (1 / 2) * ((B:ℝ) ^ 2 / e) := by field_simp
     have h3 : (B:ℝ) * (5 + 3 * Real.log (2 * B)) ≤ 1 / 64 * ((B:ℝ) ^ 2 / e) := by
-      rw [show 1 / 64 * ((B:ℝ) ^ 2 / e) = (B:ℝ) * B / (64 * e) by field_simp; ring]
+      rw [show 1 / 64 * ((B:ℝ) ^ 2 / e) = (B:ℝ) * B / (64 * e) by field_simp <;> ring]
       rw [le_div_iff₀ (by positivity)]; nlinarith
     rw [e1, e2]
     nlinarith
@@ -242,7 +246,7 @@ theorem pairsXC_inv_sq (B e : ℕ) (hB : 1 ≤ B) (he : 1 ≤ e)
     have := mul_le_mul_of_nonneg_left hbr hphi
     have h4 := mul_le_mul_of_nonneg_right this (le_of_lt (one_div_pos.mpr hB2))
     refine le_trans (le_of_eq ?_) h4
-    field_simp; ring
+    field_simp <;> ring
   have hcard' := mul_le_mul_of_nonneg_right hcard (le_of_lt (one_div_pos.mpr (show (0:ℝ) < 4 * (B:ℝ) ^ 2 by positivity)))
   linarith
 

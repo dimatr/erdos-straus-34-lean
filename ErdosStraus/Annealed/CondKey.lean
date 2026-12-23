@@ -1,4 +1,8 @@
-import ErdosStraus.Annealed.KeyCof
+module
+
+public import ErdosStraus.Annealed.KeyCof
+
+@[expose] public section
 /-!
 # A″: the conditional key lemma (DESIGN §4, A″)
 

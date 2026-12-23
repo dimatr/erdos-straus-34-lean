@@ -1,7 +1,11 @@
-import ErdosStraus.Annealed.ClassBound
-import ErdosStraus.Annealed.EvSite2
-import ErdosStraus.Annealed.FrDefs
-import ErdosStraus.BoxA.CondX
+module
+
+public import ErdosStraus.Annealed.ClassBound
+public import ErdosStraus.Annealed.EvSite2
+public import ErdosStraus.Annealed.FrDefs
+public import ErdosStraus.BoxA.CondX
+
+@[expose] public section
 /-!
 # Box regions, part 8: nested pruning of the union family (Lemma 6.4)
 

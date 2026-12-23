@@ -1,5 +1,9 @@
-import ErdosStraus.BoxA.FamZ
-import ErdosStraus.Uniform.Final
+module
+
+public import ErdosStraus.BoxA.FamZ
+public import ErdosStraus.Uniform.Final
+
+@[expose] public section
 /-!
 # Theorem `thm:A` (the explicit theorem in `M`)
 

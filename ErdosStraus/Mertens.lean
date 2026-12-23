@@ -1,7 +1,11 @@
-import Mathlib.NumberTheory.Primorial
-import Mathlib.Data.Nat.Multiplicity
-import Mathlib.Data.Nat.GCD.BigOperators
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Mathlib.NumberTheory.Primorial
+public import Mathlib.Data.Nat.Multiplicity
+public import Mathlib.Data.Nat.GCD.BigOperators
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
 /-!
 # Mertens, upper direction (elementary)
 
@@ -22,7 +26,7 @@ theorem mem_primesLe {n p : ℕ} : p ∈ primesLe n ↔ p ≤ n ∧ p.Prime := b
 
 /-- **Chebyshev upper bound** `θ(n) ≤ n log 4`. -/
 theorem theta_le (n : ℕ) : ∑ p ∈ primesLe n, Real.log p ≤ n * Real.log 4 := by
-  have h := primorial_le_4_pow n
+  have h := primorial_le_four_pow n
   have hpos : 0 < primorial n := by
     unfold primorial; exact prod_pos fun p hp => (mem_filter.mp hp).2.pos
   have hr : ((primorial n : ℕ) : ℝ) ≤ ((4 ^ n : ℕ) : ℝ) := by exact_mod_cast h

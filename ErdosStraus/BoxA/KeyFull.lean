@@ -1,4 +1,8 @@
-import ErdosStraus.BoxA.KeyBa
+module
+
+public import ErdosStraus.BoxA.KeyBa
+
+@[expose] public section
 /-!
 # The Key Lemma for the full Type II family `Y ≤ a, c, d`
 
@@ -272,7 +276,7 @@ theorem fibre_full (G : Finset Triple) (a c : ℕ) (hG : ∀ t ∈ G, AdmFull Y 
       _ = (D / (2 * a * c)) * ∑ t ∈ G.erase t0, (1 / (t.d:ℝ)) := by rw [mul_sum]
       _ ≤ (D / (2 * a * c)) * (1 / D + (L + 1) / D) :=
           mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-      _ = (L + 2) / (2 * a * c) := by field_simp; ring
+      _ = (L + 2) / (2 * a * c) := by field_simp <;> ring
   rw [← add_sum_erase G _ ht0]
   linarith
 
@@ -398,7 +402,7 @@ theorem key_lemma_fullB (F : Finset Triple) (hF : ∀ t ∈ F, AdmFull Y L t) (h
       intro p hp
       rw [div_mul_div_comm, mul_one]; congr 1; ring
     have e2 : 4 * ((D:ℝ) / (2 * Y)) * (2 * L + 3) / D = 2 * (2 * L + 3) / Y := by
-      field_simp; ring
+      field_simp <;> ring
     rw [e1]
     have hL2 : (0:ℝ) ≤ (L + 2) / 2 := by positivity
     have := mul_le_mul_of_nonneg_left hinv hL2

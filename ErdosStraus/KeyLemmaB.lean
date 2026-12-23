@@ -1,5 +1,9 @@
-import ErdosStraus.Defs
-import ErdosStraus.KeyLemma
+module
+
+public import ErdosStraus.Defs
+public import ErdosStraus.KeyLemma
+
+@[expose] public section
 /-!
 # Key Lemma 73.2(b), part 1: fibres over `(a,c)` and the off-ray term
 

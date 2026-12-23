@@ -1,6 +1,10 @@
-import ErdosStraus.Annealed.FrMass
-import ErdosStraus.Uniform.BrunK
-import ErdosStraus.Uniform.MassProg
+module
+
+public import ErdosStraus.Annealed.FrMass
+public import ErdosStraus.Uniform.BrunK
+public import ErdosStraus.Uniform.MassProg
+
+@[expose] public section
 /-!
 # Uniform `K`, stage 2: the conditional mass with the factor `λ_K`
 
@@ -72,7 +76,7 @@ theorem mass_progressionFU (L a c e X t : ℕ) (hL : 2 ^ 23 ≤ L) (ha : 1 ≤ a
   have ha0 : (a:ℝ) ≠ 0 := by exact_mod_cast (show a ≠ 0 by omega)
   have hc0 : (c:ℝ) ≠ 0 := by exact_mod_cast (show c ≠ 0 by omega)
   rw [hWdef]; push_cast
-  field_simp; ring
+  field_simp <;> ring
 
 /-- **Per-scale, per-`e` conditional mass** at `Q = QF L`. -/
 theorem scale_mass_eFU {Y L P0 E0 A B X t e : ℕ} {r : ℤ} (hL : 2 ^ 23 ≤ L)
@@ -169,7 +173,7 @@ theorem scale_mass_eFU {Y L P0 E0 A B X t e : ℕ} {r : ℤ} (hL : 2 ^ 23 ≤ L)
   have hφe : (0:ℝ) ≤ (Nat.totient e : ℝ) / (e:ℝ) ^ 2 := by positivity
   calc (Nat.totient e : ℝ) * lamK (2 ^ ell L) / (3545 * Numer.K * (ell L : ℝ) * (e:ℝ) ^ 2)
       = lamK (2 ^ ell L) / (443 * (Numer.K:ℝ) * (ell L : ℝ)) * ((443 / 3545) * ((Nat.totient e : ℝ) / (e:ℝ) ^ 2)) := by
-        field_simp; ring
+        field_simp <;> ring
     _ ≤ lamK (2 ^ ell L) / (443 * (Numer.K:ℝ) * (ell L : ℝ)) * ((1 / 8 - 1 / 2 ^ 20) * ((Nat.totient e : ℝ) / (e:ℝ) ^ 2)) :=
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (by norm_num) hφe) hK0
     _ ≤ lamK (2 ^ ell L) / (443 * (Numer.K:ℝ) * (ell L : ℝ)) * ∑ p ∈ Cop, (1:ℝ) / ((p.1:ℝ) * p.2) :=

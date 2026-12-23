@@ -1,6 +1,10 @@
-import ErdosStraus.Annealed.EvSite2
-import ErdosStraus.Annealed.FrDefs
-import ErdosStraus.Annealed.FrNum
+module
+
+public import ErdosStraus.Annealed.EvSite2
+public import ErdosStraus.Annealed.FrDefs
+public import ErdosStraus.Annealed.FrNum
+
+@[expose] public section
 /-!
 # Helpers for the averaged step cost (Lemma `lem:avgcost`)
 
@@ -67,7 +71,7 @@ theorem min_ge_quad {x G : ℝ} (_hx : 0 ≤ x) (hG : 0 < G) : x - x ^ 2 / (4 * 
     have : 0 ≤ x ^ 2 / (4 * G) := by positivity
     linarith
   · rw [min_eq_right h]
-    have : x - x ^ 2 / (4 * G) - G = -((x - 2 * G) ^ 2 / (4 * G)) := by field_simp; ring
+    have : x - x ^ 2 / (4 * G) - G = -((x - 2 * G) ^ 2 / (4 * G)) := by field_simp <;> ring
     have : 0 ≤ (x - 2 * G) ^ 2 / (4 * G) := by positivity
     linarith
 

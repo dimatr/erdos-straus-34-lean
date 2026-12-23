@@ -1,4 +1,8 @@
-import ErdosStraus.Annealed.EvSite
+module
+
+public import ErdosStraus.Annealed.EvSite
+
+@[expose] public section
 /-!
 # Free-order Fubini: shared definitions (interface for `FrSlot`, `FrFubini`, `FrShape`, `FrAvg`, `FrFubD`)
 

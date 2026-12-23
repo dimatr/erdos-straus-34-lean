@@ -1,4 +1,8 @@
-import ErdosStraus.Uniform.MassK
+module
+
+public import ErdosStraus.Uniform.MassK
+
+@[expose] public section
 /-!
 # Uniform `K`, stage 2: the class bound with no constant `C`
 

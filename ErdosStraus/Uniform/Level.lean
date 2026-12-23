@@ -1,7 +1,11 @@
-import ErdosStraus.Uniform.Reduce
-import ErdosStraus.Uniform.Euler
-import ErdosStraus.Uniform.ClassU
-import ErdosStraus.Annealed.FrBoot1
+module
+
+public import ErdosStraus.Uniform.Reduce
+public import ErdosStraus.Uniform.Euler
+public import ErdosStraus.Uniform.ClassU
+public import ErdosStraus.Annealed.FrBoot1
+
+@[expose] public section
 /-!
 # Uniform `K`: one level, summed over the `S`-factored part
 
@@ -161,7 +165,7 @@ theorem rcls_bound (H : HypU) (L : ℕ) (hL : H.L0 ≤ L) (X : ℕ) :
     have h1 : (Nat.totient P : ℝ) * ((X / P : ℕ) : ℝ) ≤ (Nat.totient P : ℝ) * ((X:ℝ) / P) :=
       mul_le_mul_of_nonneg_left hXP (Nat.cast_nonneg _)
     have e : 2 * (X:ℝ) * ((Nat.totient P : ℝ) / (P : ℝ)) = 2 * ((Nat.totient P : ℝ) * ((X:ℝ) / P)) := by
-      field_simp; ring
+      field_simp <;> ring
     rw [e]; nlinarith
   -- error term
   have hR : (2 ^ L * (L + 1) ^ 2) ^ (2 * k) ≤ 2 ^ ((L + 2 * ℓ) * (2 * k)) := by
@@ -245,7 +249,7 @@ theorem num_T3 (A L w : ℕ) (P N : ℝ) (hP0 : 0 ≤ P) (hPle : P ≤ 2 ^ (4 * 
   have h3 : (2:ℝ) ^ A * (1 + P) * 2 ^ (4 * L) * 2 ≤ 2 ^ w := by linarith
   have e : (2:ℝ) ^ A * ((1 + P) * N * ((1 / 2 ^ w) * 2 ^ (4 * L)))
       = ((2 ^ A * (1 + P) * 2 ^ (4 * L) * 2) / 2 ^ w) * (N / 2) := by
-    field_simp; ring
+    field_simp <;> ring
   rw [e]
   have h4 : (2:ℝ) ^ A * (1 + P) * 2 ^ (4 * L) * 2 / 2 ^ w ≤ 1 := by
     rw [div_le_one hw0]; exact h3

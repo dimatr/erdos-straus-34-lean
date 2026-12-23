@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Complex.ExponentialBounds
-import Mathlib.Data.Nat.Squarefree
-import ErdosStraus.Mertens
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Data.Nat.Squarefree
+public import ErdosStraus.Mertens
+
+@[expose] public section
 /-!
 # Mertens with small constants (§2064)
 
@@ -95,7 +99,7 @@ theorem recip_sum_le (z : ℕ) (hz : 2 ≤ z) :
     simp only [b] at this ⊢; norm_num at this ⊢; linarith
   have hl4 : 0 ≤ Real.log 4 := Real.log_nonneg (by norm_num)
   have hl4v : Real.log 4 / Real.log 2 = 2 := by
-    rw [show (4:ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; field_simp
+    rw [show (4:ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; field_simp <;> norm_num
   have hlast : U N * b N = 1 + Real.log 4 / Real.log (N + 2 : ℕ) := by
     simp only [U, b]
     rw [add_mul, mul_one_div_cancel (hlogpos N).ne', mul_one_div]

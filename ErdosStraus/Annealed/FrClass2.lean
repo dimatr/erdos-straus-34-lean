@@ -1,5 +1,9 @@
-import ErdosStraus.Annealed.FrKP2
-import ErdosStraus.Annealed.FrMass2
+module
+
+public import ErdosStraus.Annealed.FrKP2
+public import ErdosStraus.Annealed.FrMass2
+
+@[expose] public section
 /-!
 # The class-bound parameters at the free-order level, `L ≥ 2^23`
 

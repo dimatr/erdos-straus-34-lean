@@ -1,9 +1,13 @@
-import ErdosStraus.Annealed.ClassBound
-import ErdosStraus.Annealed.EvSite2
-import ErdosStraus.Annealed.FrDefs
-import ErdosStraus.BoxA.CondX
-import ErdosStraus.BoxA.CondFull
-import Mathlib.NumberTheory.Harmonic.Bounds
+module
+
+public import ErdosStraus.Annealed.ClassBound
+public import ErdosStraus.Annealed.EvSite2
+public import ErdosStraus.Annealed.FrDefs
+public import ErdosStraus.BoxA.CondX
+public import ErdosStraus.BoxA.CondFull
+public import Mathlib.NumberTheory.Harmonic.Bounds
+
+@[expose] public section
 /-!
 # Full family, part 1: the whole Type II family as an abstract event family
 
@@ -213,7 +217,7 @@ theorem diag_Full {Y L Q P0 E0 K0 : ℕ} {r : ℤ} (T : Finset Triple) {q : ℕ}
         mul_le_mul_of_nonneg_right hcardr (by positivity)
     _ ≤ (E0:ℝ) * (E0 + 1) * (L + 1) / (Numer.K * Y) := by
         have e : (E0:ℝ) * (((q:ℝ) * E0 + 1) / (Numer.K * Y) * (L + 1)) * (1 / (q:ℝ))
-            = (E0:ℝ) * (L + 1) * (((q:ℝ) * E0 + 1) / q) / (Numer.K * Y) := by field_simp; ring
+            = (E0:ℝ) * (L + 1) * (((q:ℝ) * E0 + 1) / q) / (Numer.K * Y) := by field_simp <;> ring
         rw [e]
         apply div_le_div_of_nonneg_right _ hKYr.le
         have : ((q:ℝ) * E0 + 1) / q ≤ E0 + 1 := by

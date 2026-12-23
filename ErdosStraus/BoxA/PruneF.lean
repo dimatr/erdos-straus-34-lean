@@ -1,5 +1,9 @@
-import ErdosStraus.BoxA.CondOKF
-import ErdosStraus.BoxA.PruneX
+module
+
+public import ErdosStraus.BoxA.CondOKF
+public import ErdosStraus.BoxA.PruneX
+
+@[expose] public section
 /-!
 # Full family, part 2: nested pruning (Lemma 6.4) with the full-family Key Lemma
 
@@ -83,7 +87,7 @@ theorem mass_prunedCF (F : Finset Triple) {Y L Q P0 E0 K0 : ℕ} {r : ℤ}
           obtain ⟨j, hjF, hn⟩ := (mem_filter.mp hi).2
           calc (1:ℝ) / vPart P0 i = (if NestC P0 j i then (1:ℝ) / vPart P0 i else 0) := by rw [if_pos hn]
             _ ≤ _ := single_le_sum (f := fun j => if NestC P0 j i then (1:ℝ) / vPart P0 i else 0)
-                (fun k _ => by dsimp only; split <;> positivity) hjF
+                (fun k _ => by (try dsimp only); split <;> positivity) hjF
       _ = ∑ j ∈ F, ∑ i ∈ R.filter (fun i => NestC P0 j i), (1:ℝ) / vPart P0 i := by
           rw [sum_comm]; apply sum_congr rfl; intro j _; exact (sum_filter _ _).symm
       _ ≤ ∑ j ∈ F, ∑ i ∈ F.filter (fun i => NestC P0 j i), (1:ℝ) / vPart P0 i := by

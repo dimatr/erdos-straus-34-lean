@@ -1,5 +1,9 @@
-import ErdosStraus.Uniform.Level
-import ErdosStraus.Final
+module
+
+public import ErdosStraus.Uniform.Level
+public import ErdosStraus.Final
+
+@[expose] public section
 /-!
 # Uniform `K`: the choice of the level and the real form
 
@@ -60,7 +64,7 @@ theorem cU_le_cF (M : ℕ) (hM : 1 ≤ M) (a b : ℝ) (ha : 0 ≤ a) (h : 0.94 *
   set m := (M:ℝ) ^ ((1:ℝ) / 4) with hm
   have hm0 : 0 < m := Real.rpow_pos_of_pos hMr _
   have e1 : cU M * a = (1 / (9.7 * 0.94) / m) * (0.94 * a) := by
-    unfold cU; rw [← hm]; field_simp; ring
+    unfold cU; rw [← hm]; field_simp <;> ring
   have e2 : cF M * b = (1 / 9.1 / m) * b := by
     unfold cF; rw [← hm]; field_simp
   rw [e1, e2]

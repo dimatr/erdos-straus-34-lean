@@ -1,4 +1,8 @@
-import ErdosStraus.Annealed.FrSlot
+module
+
+public import ErdosStraus.Annealed.FrSlot
+
+@[expose] public section
 /-!
 # Free-order Fubini: the iterated sum and the weight of a realization (design notes §6c, step (4))
 
@@ -99,7 +103,7 @@ noncomputable def fW (fam : List Ev) (k Q K0 : ℕ) (r θ : ℝ) (v : VtxE) {m :
 variable {fam : List Ev} {k Q K0 : ℕ} {c0 cr c1 c2 μ r θ : ℝ} {v : VtxE}
 
 theorem Ear_sub {m : ℕ} (H : Shape m) (x : Fin m → VtxE) (i : Fin m) : Ear H v x i ⊆ Pre v x i :=
-  image_subset_image (monotone_filter_right _ (fun _ h => h.1))
+  image_subset_image (monotone_filter_right _ (fun _ _ h => h.1))
 
 theorem at0_congr {m : ℕ} {x x' : Fin m → VtxE} {i : Fin m} (h : ∀ j, j < i → x j = x' j)
     {j : Fin (m + 1)} (hj : j < i.succ) : at0 v x j = at0 v x' j := by
@@ -315,8 +319,8 @@ noncomputable def Sp {m : ℕ} (v : VtxE) (x : Fin m → VtxE) (n : ℕ) : Finse
   (univ.filter (fun j : Fin (m + 1) => j.val ≤ n)).image (at0 v x)
 
 theorem Pre_eq_Sp {m : ℕ} (x : Fin m → VtxE) (i : Fin m) : Pre v x i = Sp v x i.val := by
-  unfold Pre Sp; congr 1; ext j
-  simp only [mem_filter, mem_univ, true_and, Fin.lt_iff_val_lt_val, Fin.val_succ]; omega
+  unfold Pre Sp; congr 1
+  try (ext j; simp only [mem_filter, mem_univ, true_and, Fin.lt_iff_val_lt_val, Fin.val_succ]; omega)
 
 theorem Sp_zero {m : ℕ} (x : Fin m → VtxE) : Sp v x 0 = {v} := by
   unfold Sp

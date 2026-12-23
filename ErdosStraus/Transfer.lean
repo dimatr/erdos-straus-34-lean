@@ -1,4 +1,8 @@
-import ErdosStraus.Defs
+module
+
+public import ErdosStraus.Defs
+
+@[expose] public section
 /-!
 # Transfer machinery (Prop. 73.5): list sums, sublists, CRT counting
 
@@ -105,7 +109,7 @@ theorem length_filter_lsum {α : Type} (L : List α) (p : α → Bool) :
 theorem subs_filter {α : Type} (L : List α) (p : α → Bool) :
     subs (L.filter p) = (subs L).filter (fun T => T.all p) := by
   induction L with
-  | nil => simp [subs]
+  | nil => simp [subs, List.filter_cons]
   | cons x xs ih =>
     rw [List.filter_cons]
     by_cases hx : p x = true

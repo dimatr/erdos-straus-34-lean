@@ -1,5 +1,9 @@
-import ErdosStraus.Annealed.FrParams
-import ErdosStraus.Params73
+module
+
+public import ErdosStraus.Annealed.FrParams
+public import ErdosStraus.Params73
+
+@[expose] public section
 /-!
 # Free-order argument: the constants and elementary sums for the average bound
 

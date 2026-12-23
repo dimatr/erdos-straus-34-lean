@@ -1,6 +1,10 @@
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import ErdosStraus.Conditional
+module
+
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import ErdosStraus.Conditional
+
+@[expose] public section
 /-!
 # Parameters and elementary inequalities
 
@@ -68,7 +72,7 @@ theorem ell_ge {L : ℕ} (h : 2 ^ 23 ≤ L) : 24 ≤ ell L := by
 theorem theta_le_fine {L : ℕ} (hL : 1 ≤ L) : Real.exp (τf L) ^ K0f L ≤ 1001 / 1000 := by
   have hK : (0:ℝ) < K0f L := by unfold K0f ell; positivity
   rw [← Real.exp_nat_mul]
-  have e : (K0f L : ℝ) * τf L = 1 / 1024 := by unfold τf; field_simp; ring
+  have e : (K0f L : ℝ) * τf L = 1 / 1024 := by unfold τf; field_simp <;> ring
   rw [e]
   have h := Real.exp_bound' (x := 1 / 1024) (by norm_num) (by norm_num) (n := 2) (by norm_num)
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial] at h

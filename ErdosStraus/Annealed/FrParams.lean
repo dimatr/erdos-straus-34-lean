@@ -1,9 +1,13 @@
-import Mathlib.Data.Complex.ExponentialBounds
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.NumberTheory.Harmonic.Bounds
-import Mathlib.NumberTheory.Primorial
-import ErdosStraus.Conditional
+module
+
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Data.Nat.Prime.Int
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.NumberTheory.Harmonic.Bounds
+public import Mathlib.NumberTheory.Primorial
+public import ErdosStraus.Conditional
+
+@[expose] public section
 /-!
 # Free-order argument: parameters
 

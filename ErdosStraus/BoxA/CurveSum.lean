@@ -1,5 +1,9 @@
-import ErdosStraus.KeyLemma
-import Mathlib
+module
+
+public import ErdosStraus.KeyLemma
+public import Mathlib
+
+@[expose] public section
 /-!
 # Box region `B_a`, part 2: the curve sum (Lemma Q)
 

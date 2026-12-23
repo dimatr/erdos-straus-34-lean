@@ -1,8 +1,12 @@
-import ErdosStraus.Annealed.FrNum2
-import ErdosStraus.Annealed.ClassBound
-import ErdosStraus.Annealed.EvSite2
-import ErdosStraus.Annealed.FrDefs
-import ErdosStraus.BoxA.CondX
+module
+
+public import ErdosStraus.Annealed.FrNum2
+public import ErdosStraus.Annealed.ClassBound
+public import ErdosStraus.Annealed.EvSite2
+public import ErdosStraus.Annealed.FrDefs
+public import ErdosStraus.BoxA.CondX
+
+@[expose] public section
 /-!
 # The numerics of the cluster bound (Appendix `app:num`)
 
@@ -60,7 +64,7 @@ theorem poly24X {l G : ℝ} {D : ℕ} (hl : 24 ≤ l) (hD : 4 ≤ D) (hDl : (D:�
     have e : 3 * l * ((D:ℝ) * (D + 1) / 2) + ((D:ℝ) + 1) * (8 * l + 24 + D * (3 * l + 6)) + 35 * (D:ℝ) ^ 3 / l
         = (l * (3 * l * ((D:ℝ) * (D + 1) / 2) + ((D:ℝ) + 1) * (8 * l + 24 + D * (3 * l + 6)))
           + 35 * (D:ℝ) ^ 3) / l := by
-      field_simp; ring
+      field_simp <;> ring
     rw [e, div_le_iff₀ hl0]
     linarith
   linarith
@@ -203,7 +207,7 @@ theorem arith_main24X (ℓ d p ρ : ℕ) (hℓ : 24 ≤ ℓ) (hd : 1 ≤ d) (hdK
       rw [this, hcd]; ring
     have hB : c ^ 2 / (4 * Gr) * (((d:ℝ) ^ 5 - d) / 30) ≤ (64 * ℓ) ^ 2 * (d:ℝ) ^ 3 / (120 * Gr) := by
       have e : (64 * (ℓ:ℝ)) ^ 2 * (d:ℝ) ^ 3 / (120 * Gr) = c ^ 2 / (4 * Gr) * ((d:ℝ) ^ 5 / 30) := by
-        rw [← hcd]; field_simp; ring
+        rw [← hcd]; field_simp <;> ring
       rw [e]
       apply mul_le_mul_of_nonneg_left _ (by positivity)
       have : (0:ℝ) ≤ d := hd0

@@ -1,5 +1,9 @@
-import ErdosStraus.Annealed.EvReduction
-import ErdosStraus.Annealed.EvSite
+module
+
+public import ErdosStraus.Annealed.EvReduction
+public import ErdosStraus.Annealed.EvSite
+
+@[expose] public section
 /-!
 # Polymer-sum ingredients for abstract events (paper Cor 6.2, Lemma 6.3)
 
@@ -62,7 +66,7 @@ theorem dbl_eq {C : Finset VtxE} (hC : Conn gadjE C) (hi : IndepVE C) {t : Ev}
 
 theorem nC_add (S : Finset VtxE) : nCE true S + nCE false S = S.card := by
   unfold nCE
-  have := filter_card_add_filter_neg_card_eq_card (s := S) (fun v : VtxE => v.1 = true)
+  have := card_filter_add_card_filter_not (s := S) (fun v : VtxE => v.1 = true)
   simp only [Bool.not_eq_true] at this; exact this
 
 /-- `|W_{y,z}(C)| θ^{ω(C)} ≤ g_{r,θ}(C)` for connected `C` without a double site. -/
@@ -325,7 +329,7 @@ theorem Mq_le (hF : FamOKE Q K0 c0 c1 c2 fam) {q : ℕ} (hq : 2 ≤ q) {δ : ℝ
       obtain ⟨hlt, hdvd⟩ := class_mod (hF.valid t (List.mem_toFinset.mp htF)) (by omega) hqu
       have hadm : AdmE q ((clsE q t : ℕ) : ℤ) t := ⟨hqu, htne, hdvd⟩
       have := single_le_sum (f := fun ρ : ℕ => if AdmE q (ρ:ℤ) t then (1:ℝ) / t.m else 0)
-        (fun ρ _ => by dsimp only; split_ifs <;> positivity) (mem_range.mpr hlt)
+        (fun ρ _ => by (try dsimp only); split_ifs <;> positivity) (mem_range.mpr hlt)
       simp only [if_pos hadm] at this; exact this
     calc ∑ t ∈ T, (1:ℝ) / t.m ≤ ∑ t ∈ T, ∑ ρ ∈ range q, if AdmE q (ρ:ℤ) t then (1:ℝ) / t.m else 0 :=
           sum_le_sum hstep

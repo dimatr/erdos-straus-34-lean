@@ -1,10 +1,14 @@
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Nat.ModEq
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Nat.ModEq
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 /-!
 # Lattice counts in a box restricted to congruence classes (DESIGN §4, Lemma A (iv)-(v))
 

@@ -1,5 +1,9 @@
-import ErdosStraus.Annealed.FrBrun
-import ErdosStraus.Uniform.ClassU
+module
+
+public import ErdosStraus.Annealed.FrBrun
+public import ErdosStraus.Uniform.ClassU
+
+@[expose] public section
 /-!
 # Uniform `K`, stage 2: Brun's sieve keeps the primes of `K`
 
@@ -35,13 +39,13 @@ theorem one_sub_inv_bounds {p : ℕ} (hp : p.Prime) : 0 < 1 - 1 / (p:ℝ) ∧ 1 
 theorem lamK_ge_one (y : ℕ) : 1 ≤ lamK y := by
   unfold lamK
   calc (1:ℝ) = ∏ _p ∈ KpU y, (1:ℝ) := by simp
-    _ ≤ _ := prod_le_prod (fun _ _ => zero_le_one) (fun p hp => by
+    _ ≤ _ := prod_le_prod₀ (fun _ _ => zero_le_one) (fun p hp => by
         obtain ⟨h1, h2⟩ := one_sub_inv_bounds (KpU_prime hp).1
         exact one_le_inv₀ h1 |>.mpr h2)
 
 theorem prodKpU_le_lamK (y : ℕ) : ∏ p ∈ KpU y, (1 + 1 / (p:ℝ)) ≤ lamK y := by
   unfold lamK
-  apply prod_le_prod (fun p _ => by positivity)
+  apply prod_le_prod₀ (fun p _ => by positivity)
   intro p hp
   obtain ⟨h1, -⟩ := one_sub_inv_bounds (KpU_prime hp).1
   rw [le_inv_comm₀ (by positivity) h1]
@@ -69,7 +73,7 @@ theorem V_geK (A Q y : ℕ) (hQ : 101 ≤ Q) (hyQ : y ≤ Q) (hKA : Numer.K ∣ 
     have : p ∣ A := (KpU_prime hp).2.2.trans hKA
     simp [gg, this]
   have hR : ∏ p ∈ R, (1 - (1:ℝ) / p) ≤ ∏ p ∈ R, (1 - gg A p) := by
-    apply prod_le_prod
+    apply prod_le_prod₀
     · intro p hp
       exact (one_sub_inv_bounds (mem_primesLe.mp (mem_sdiff.mp hp).1).2).1.le
     · intro p _; linarith [(gg_bounds A p).2]
@@ -158,7 +162,7 @@ theorem rough_affineFU (L A B N X : ℕ) (hL : 2 ^ 23 ≤ L) (hAB : Nat.Coprime 
         ≤ 1 / (293 * (ℓ:ℝ)) * (1 - 1 / 1024) + (lam - 1) / (293 * (ℓ:ℝ)) := by
       have e : 1 / (293 * (ℓ:ℝ)) * (1 - 1 / 1024) + (lam - 1) / (293 * (ℓ:ℝ))
           - lam * (1 / (293 * (ℓ:ℝ)) * (1 - 1 / 1024)) = (lam - 1) / (293 * (ℓ:ℝ)) * (1 / 1024) := by
-        field_simp; ring
+        field_simp <;> ring
       have : 0 ≤ (lam - 1) / (293 * (ℓ:ℝ)) * (1 / 1024) := by
         apply mul_nonneg (div_nonneg (by linarith) (by positivity)) (by norm_num)
       linarith
@@ -169,7 +173,7 @@ theorem rough_affineFU (L A B N X : ℕ) (hL : 2 ^ 23 ≤ L) (hAB : Nat.Coprime 
   have k2 : (X:ℝ) * (0.0034 * lam / (ℓ:ℝ))
       ≤ (X:ℝ) * (lam * (1 / (293 * (ℓ:ℝ)) * (1 - 1 / 1024))) - (X:ℝ) / (2 ^ 30 * (ℓ:ℝ)) := by
     have e : (X:ℝ) * (lam * (1 / (293 * (ℓ:ℝ)) * (1 - 1 / 1024))) - (X:ℝ) / (2 ^ 30 * (ℓ:ℝ))
-        = (X:ℝ) / (ℓ:ℝ) * (lam * (1 / 293 * (1 - 1 / 1024)) - 1 / 2 ^ 30) := by field_simp; ring
+        = (X:ℝ) / (ℓ:ℝ) * (lam * (1 / 293 * (1 - 1 / 1024)) - 1 / 2 ^ 30) := by field_simp <;> ring
     have e2 : (X:ℝ) * (0.0034 * lam / (ℓ:ℝ)) = (X:ℝ) / (ℓ:ℝ) * (0.0034 * lam) := by ring
     rw [e, e2]
     apply mul_le_mul_of_nonneg_left _ (div_nonneg hx0 hl0.le)
@@ -291,7 +295,7 @@ theorem good_affineFU (L A B N X U t : ℕ) (hL : 2 ^ 23 ≤ L) (hAB : Nat.Copri
       - X / (2 ^ 34 * (ℓ:ℝ)) ≤ Gd.card := by linarith
   have e : (X:ℝ) * (0.0034 * lam / (ℓ:ℝ)) - 2 * ((X:ℝ) / (2 ^ 25 * (ℓ:ℝ)))
       - X / (2 ^ 34 * (ℓ:ℝ)) = (X:ℝ) / (ℓ:ℝ) * (0.0034 * lam - 2 / 2 ^ 25 - 1 / 2 ^ 34) := by
-    field_simp; ring
+    field_simp <;> ring
   rw [e] at hg
   have hpos : (0:ℝ) ≤ (X:ℝ) / (ℓ:ℝ) := div_nonneg hX0 hl0.le
   have h1 : (X:ℝ) / (ℓ:ℝ) * (lam / 300) ≤ Gd.card := by
@@ -299,7 +303,7 @@ theorem good_affineFU (L A B N X U t : ℕ) (hL : 2 ^ 23 ≤ L) (hAB : Nat.Copri
     apply mul_le_mul_of_nonneg_left _ hpos; linarith
   have h2 := mul_le_mul_of_nonneg_left h1 (mul_nonneg (by norm_num : (0:ℝ) ≤ 300) hl0.le)
   have e2 : 300 * (ℓ:ℝ) * ((X:ℝ) / (ℓ:ℝ) * (lam / 300)) = X * lam := by
-    field_simp; ring
+    field_simp <;> ring
   linarith
 
 end ErdosStraus.Uniform

@@ -1,5 +1,9 @@
-import ErdosStraus.Annealed.CondPrune
-import ErdosStraus.Annealed.EvDefs
+module
+
+public import ErdosStraus.Annealed.CondPrune
+public import ErdosStraus.Annealed.EvDefs
+
+@[expose] public section
 /-!
 # Abstract events: CRT independence, and the conditional family as events
 
@@ -81,7 +85,7 @@ theorem coprime_lcmLE (R1 R2 : List Ev) (h : ∀ t1 ∈ R1, ∀ t2 ∈ R2, Nat.C
     simp only [lcmLE, List.foldr_cons]
     have h1 := coprime_lcmLE_right x.m R2 (h x List.mem_cons_self)
     have h2 := ih (fun t ht => h t (List.mem_cons_of_mem x ht))
-    exact Nat.Coprime.coprime_dvd_left (Nat.lcm_dvd_mul _ _) (Nat.Coprime.mul h1 h2)
+    exact Nat.Coprime.coprime_dvd_left (Nat.lcm_dvd_mul _ _) (Nat.Coprime.mul_left h1 h2)
 
 theorem solvableE_append {R1 R2 : List Ev} (hco : Nat.Coprime (lcmLE R1) (lcmLE R2)) :
     SolvableE (R1 ++ R2) ↔ SolvableE R1 ∧ SolvableE R2 := by

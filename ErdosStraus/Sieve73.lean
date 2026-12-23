@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Nat.Squarefree
-import ErdosStraus.Conditional
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Nat.Squarefree
+public import ErdosStraus.Conditional
+
+@[expose] public section
 /-!
 # Two helpers for the sieve counts
 
@@ -31,7 +35,7 @@ theorem inv_sq_tail (Q : ℕ) (hQ : 1 ≤ Q) : ∀ n : ℕ,
     linarith
 
 theorem inv_sq_tail' (Q N : ℕ) (hQ : 1 ≤ Q) : ∑ q ∈ Ico (Q + 1) N, (1:ℝ) / ((q:ℝ) * q) ≤ 1 / Q := by
-  rcases le_or_lt N (Q + 1) with h | h
+  rcases le_or_gt N (Q + 1) with h | h
   · rw [Ico_eq_empty_of_le h, sum_empty]; positivity
   · obtain ⟨n, rfl⟩ : ∃ n, N = Q + 1 + n := ⟨N - (Q + 1), by omega⟩
     have := inv_sq_tail Q hQ n

@@ -1,4 +1,8 @@
-import ErdosStraus.Annealed.EvSums
+module
+
+public import ErdosStraus.Annealed.EvSums
+
+@[expose] public section
 /-!
 # Polymer sums with an abstract multi-site bound
 
@@ -126,7 +130,7 @@ theorem firstOrder_boundF (hF : FamOKE Q K0 c0 c1 c2 fam) (h2 : ∀ t ∈ fam, 2
   set θ := Real.exp τ
   have hθ : 1 ≤ θ := Real.one_le_exp hτ
   have hexp : ∀ C : Finset VtxE, Real.exp (((lc C).primeFactors.card : ℝ) * τ) = θ ^ (lc C).primeFactors.card :=
-    fun C => Real.exp_nat_mul τ _
+    fun C => Real.exp_nat_mul _ τ
   unfold firstOrder
   simp_rw [hexp]
   rw [sum_by_sites, sum_by_sites, ← sum_add_distrib]

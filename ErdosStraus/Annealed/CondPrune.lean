@@ -1,6 +1,10 @@
-import Mathlib.NumberTheory.Harmonic.Bounds
-import ErdosStraus.Annealed.CondKey
-import ErdosStraus.Annealed.ThreeState
+module
+
+public import Mathlib.NumberTheory.Harmonic.Bounds
+public import ErdosStraus.Annealed.CondKey
+public import ErdosStraus.Annealed.ThreeState
+
+@[expose] public section
 /-!
 # A′: pruning the conditional family (DESIGN §4, A′ (a), (b))
 

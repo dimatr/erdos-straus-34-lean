@@ -1,7 +1,11 @@
-import ErdosStraus.Annealed.EvCRT
-import ErdosStraus.Annealed.EvGas
-import ErdosStraus.BoxA.CondBc
-import ErdosStraus.BoxA.InjArith
+module
+
+public import ErdosStraus.Annealed.EvCRT
+public import ErdosStraus.Annealed.EvGas
+public import ErdosStraus.BoxA.CondBc
+public import ErdosStraus.BoxA.InjArith
+
+@[expose] public section
 /-!
 # Box regions, part 6: the union family `F0 ∪ B_a ∪ B_c`
 

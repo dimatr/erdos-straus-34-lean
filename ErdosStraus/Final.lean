@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import ErdosStraus.Gas
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import ErdosStraus.Gas
+
+@[expose] public section
 /-!
 # The literal statement over `ℚ`, and the fourth root
 

@@ -1,5 +1,9 @@
-import ErdosStraus.BoxA.MassBa3
-import ErdosStraus.BoxA.FamX
+module
+
+public import ErdosStraus.BoxA.MassBa3
+public import ErdosStraus.BoxA.FamX
+
+@[expose] public section
 /-!
 # Wide regions: the lower edge `T₀` of the `a`-scales
 

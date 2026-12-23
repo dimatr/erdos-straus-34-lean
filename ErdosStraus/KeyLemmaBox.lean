@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import ErdosStraus.KeyLemmaB
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import ErdosStraus.KeyLemmaB
+
+@[expose] public section
 /-!
 # Key Lemma 73.2(b), part 2: dyadic boxes
 

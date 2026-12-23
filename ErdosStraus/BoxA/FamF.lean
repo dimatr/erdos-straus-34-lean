@@ -1,7 +1,11 @@
-import ErdosStraus.BoxA.DedupF
-import ErdosStraus.BoxA.KPF
-import ErdosStraus.BoxA.FamX
-import ErdosStraus.BoxA.MassBa6
+module
+
+public import ErdosStraus.BoxA.DedupF
+public import ErdosStraus.BoxA.KPF
+public import ErdosStraus.BoxA.FamX
+public import ErdosStraus.BoxA.MassBa6
+
+@[expose] public section
 /-!
 # Full family, part 6: the deduplicated full Type II family at the free-order parameters
 

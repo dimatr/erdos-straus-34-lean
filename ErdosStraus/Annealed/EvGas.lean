@@ -1,8 +1,12 @@
-import Mathlib.NumberTheory.Harmonic.Bounds
-import ErdosStraus.Annealed.EvDefs
-import ErdosStraus.Conditional
-import ErdosStraus.Gas
-import ErdosStraus.Polymer
+module
+
+public import Mathlib.NumberTheory.Harmonic.Bounds
+public import ErdosStraus.Annealed.EvDefs
+public import ErdosStraus.Conditional
+public import ErdosStraus.Gas
+public import ErdosStraus.Polymer
+
+@[expose] public section
 /-!
 # The truncated two-copy gas for `Ev` families
 

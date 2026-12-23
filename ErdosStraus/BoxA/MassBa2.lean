@@ -1,5 +1,9 @@
-import ErdosStraus.BoxA.MassBa1
-import ErdosStraus.Uniform.MassK
+module
+
+public import ErdosStraus.BoxA.MassBa1
+public import ErdosStraus.Uniform.MassK
+
+@[expose] public section
 /-!
 # Box mass, part 2: one progression in `a`, and the `d`-class
 
@@ -58,7 +62,7 @@ theorem dclass_sum_ge (A D e : ℕ) (he : 1 ≤ e) (hA : Nat.Coprime A e) (hD : 
     rw [h4, div_sub' (by linarith), div_le_iff₀ (by linarith)]; nlinarith
   calc 63 / 128 / (e:ℝ) ≤ ((D:ℝ) / e - 2) * (1 / (2 * D)) := by
         rw [div_le_iff₀ (by linarith)]
-        have e3 : ((D:ℝ) / e - 2) * (1 / (2 * D)) * e = 1 / 2 - e / D := by field_simp; ring
+        have e3 : ((D:ℝ) / e - 2) * (1 / (2 * D)) * e = 1 / 2 - e / D := by field_simp <;> ring
         rw [e3]
         have : (e:ℝ) / D ≤ 1 / 128 := by rw [div_le_iff₀ hD0]; linarith
         linarith
@@ -153,6 +157,6 @@ theorem mass_progBa (L c d e x X t : ℕ) (hL : 2 ^ 23 ≤ L) (hc : 1 ≤ c) (hd
   have hc0 : (c:ℝ) ≠ 0 := by exact_mod_cast (show c ≠ 0 by omega)
   have hd0 : (d:ℝ) ≠ 0 := by exact_mod_cast (show d ≠ 0 by omega)
   rw [hWdef]; push_cast
-  field_simp; ring
+  field_simp <;> ring
 
 end ErdosStraus.BoxA

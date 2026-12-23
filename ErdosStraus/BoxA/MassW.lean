@@ -1,5 +1,9 @@
-import ErdosStraus.BoxA.MassBa5
-import ErdosStraus.BoxA.CondFull
+module
+
+public import ErdosStraus.BoxA.MassBa5
+public import ErdosStraus.BoxA.CondFull
+
+@[expose] public section
 /-!
 # Wide boxes, part 2: the scales of `W_a`, their count, and the mass
 

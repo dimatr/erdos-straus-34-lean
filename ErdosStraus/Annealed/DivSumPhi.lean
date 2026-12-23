@@ -1,5 +1,9 @@
-import ErdosStraus.Annealed.DivSumGain
-import ErdosStraus.Mertens6
+module
+
+public import ErdosStraus.Annealed.DivSumGain
+public import ErdosStraus.Mertens6
+
+@[expose] public section
 /-!
 # The truncated divisor sum with weights `φ(e)/e²`
 
@@ -67,7 +71,7 @@ theorem phi_full_ge (y : ℝ) (hy : 2 ≤ y) (S : Finset ℕ) (hS : ∀ p ∈ S,
   have hpt : ∀ p ∈ S, 1 + ((p:ℝ) - 1) / (p:ℝ) ^ 2 = (1 + 1 / (p:ℝ)) * (1 - 1 / ((p:ℝ) * (p + 1))) := by
     intro p hp
     have := hp2 p hp
-    field_simp; ring
+    field_simp <;> ring
   rw [prod_congr rfl hpt, prod_mul_distrib]
   set t : ℕ → ℝ := fun p => 1 / ((p:ℝ) * (p + 1)) with ht
   have ht0 : ∀ p : ℕ, 0 ≤ t p := fun p => by simp only [t]; positivity
@@ -103,7 +107,7 @@ theorem phi_full_ge (y : ℝ) (hy : 2 ≤ y) (S : Finset ℕ) (hS : ∀ p ∈ S,
       rw [prod_pair (by norm_num)]; simp only [t]; norm_num
     rw [← h23, ← prod_sdiff hS1]
     have h1 : ∏ p ∈ ({2, 3} : Finset ℕ) \ S1, (1 - t p) ≤ 1 :=
-      prod_le_one (fun p _ => (htpos p).le) (fun p _ => htle1 p)
+      prod_le_one₀ (fun p _ => (htpos p).le) (fun p _ => htle1 p)
     have h2 : 0 ≤ ∏ p ∈ S1, (1 - t p) := prod_nonneg fun p _ => (htpos p).le
     nlinarith
   have hP2 : 7 / 8 ≤ ∏ p ∈ S2, (1 - t p) := by
@@ -144,7 +148,7 @@ theorem prod_one_add_inv_ge (z : ℕ) (hz : 101 ≤ z) (Kp : Finset ℕ) :
     rw [← prod_sdiff hsub]
     have h1 : 1 ≤ ∏ p ∈ Kp \ P.filter (fun p => ¬ p ∉ Kp), (1 + 1 / (p:ℝ)) := by
       calc (1:ℝ) = ∏ p ∈ Kp \ P.filter (fun p => ¬ p ∉ Kp), (1:ℝ) := by simp
-        _ ≤ _ := prod_le_prod (fun _ _ => zero_le_one) (fun p _ => hone p)
+        _ ≤ _ := prod_le_prod₀ (fun _ _ => zero_le_one) (fun p _ => hone p)
     have h2 : 0 ≤ ∏ p ∈ P.filter (fun p => ¬ p ∉ Kp), (1 + 1 / (p:ℝ)) :=
       prod_nonneg fun p _ => by linarith [hone p]
     nlinarith
@@ -188,12 +192,12 @@ theorem divsum_phi_gain (y : ℕ) (E0 : ℝ) (Kp : Finset ℕ) (hy : 2 ^ 24 ≤ 
   have hptw : ∀ T ∈ S.powerset, ∏ p ∈ T, ((p:ℝ) - 1) / (p:ℝ) ^ 2 ≤ 1 / ∏ p ∈ T, (p:ℝ) := by
     intro T hT
     rw [one_div, ← prod_inv_distrib]
-    apply prod_le_prod
+    apply prod_le_prod₀
     · intro p hp; have := hp2 p (mem_powerset.mp hT hp); exact div_nonneg (by linarith) (by positivity)
     · intro p hp
       have := hp2 p (mem_powerset.mp hT hp)
       rw [div_le_iff₀ (by positivity)]
-      have e : (p:ℝ)⁻¹ * (p:ℝ) ^ 2 = p := by field_simp; ring
+      have e : (p:ℝ)⁻¹ * (p:ℝ) ^ 2 = p := by field_simp <;> ring
       rw [e]; linarith
   have htailφ : ∑ T ∈ S.powerset.filter (fun T : Finset ℕ => ¬ (∏ p ∈ T, (p:ℝ) ≤ E0)),
       ∏ p ∈ T, ((p:ℝ) - 1) / (p:ℝ) ^ 2 ≤ Pi1 * (K * E) :=
@@ -219,7 +223,7 @@ theorem divsum_phi_gain (y : ℕ) (E0 : ℝ) (Kp : Finset ℕ) (hy : 2 ^ 24 ≤ 
     nlinarith
   have hG2 := prod_one_add_inv_ge y (by omega) Kp
   have e : ∀ X : ℝ, 0 < X → 0.6 / X * Real.log y = (0.95 * Real.log y / X) * (0.6 / 0.95) := by
-    intro X hX; field_simp; ring
+    intro X hX; field_simp <;> ring
   rw [e _ (prod_pos fun p _ => by positivity)]
   have h6 : (0.6:ℝ) / 0.95 ≤ 0.6434 := by norm_num
   calc (0.95 * Real.log y / ∏ p ∈ Kp, (1 + 1 / (p:ℝ))) * (0.6 / 0.95)

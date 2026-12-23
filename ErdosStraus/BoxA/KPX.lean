@@ -1,5 +1,9 @@
-import ErdosStraus.Annealed.FrKP2
-import ErdosStraus.BoxA.NumX
+module
+
+public import ErdosStraus.Annealed.FrKP2
+public import ErdosStraus.BoxA.NumX
+
+@[expose] public section
 /-!
 # Box regions, part 10: Prop 6.4 for the union family at the free-order parameters
 

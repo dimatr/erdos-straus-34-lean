@@ -1,6 +1,10 @@
-import ErdosStraus.Uniform.ClassK
-import ErdosStraus.BoxA.KPX
-import ErdosStraus.BoxA.PruneX
+module
+
+public import ErdosStraus.Uniform.ClassK
+public import ErdosStraus.BoxA.KPX
+public import ErdosStraus.BoxA.PruneX
+
+@[expose] public section
 /-!
 # Box regions, part 11: the union family `FamFullF ∪ FamBaF ∪ FamBcF` at the free-order parameters
 

@@ -1,6 +1,10 @@
-import ErdosStraus.Mass73
-import ErdosStraus.Sieve5
-import ErdosStraus.Sieve73
+module
+
+public import ErdosStraus.Mass73
+public import ErdosStraus.Sieve5
+public import ErdosStraus.Sieve73
+
+@[expose] public section
 /-!
 # The scale parameters
 

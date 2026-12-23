@@ -1,5 +1,9 @@
-import ErdosStraus.BoxA.NumX
-import ErdosStraus.BoxA.PruneF
+module
+
+public import ErdosStraus.BoxA.NumX
+public import ErdosStraus.BoxA.PruneF
+
+@[expose] public section
 /-!
 # Full family, part 3: the free-order numerics with the full-family Key Lemma constants
 
@@ -155,7 +159,7 @@ theorem c0FJ_small24 {L : ℕ} (hℓ : 24 ≤ ell L) :
   have hx0 : 0 < x := by linarith
   calc c0FJ (Yf L) L (E0F L) * g ≤ 7 * x ^ 7 / (g * x ^ 2 * 128) * g :=
         mul_le_mul_of_nonneg_right h hG0.le
-    _ = 7 * x ^ 5 / 128 := by field_simp; ring
+    _ = 7 * x ^ 5 / 128 := by field_simp <;> ring
     _ ≤ x ^ 5 := by
         have : 0 ≤ x ^ 5 := by positivity
         linarith
@@ -213,7 +217,7 @@ theorem epsF_le24F {L : ℕ} (hℓ : 24 ≤ ell L) :
     linarith
   have t4 : deltaF (Yf L) L (E0F L) ≤ 1 / (256 * 2 ^ ell L) := tinyF hx hYx (deltaF_le hℓ)
   have e : (1:ℝ) / 2 ^ (ell L + 6) = 4 * (1 / (256 * 2 ^ ell L)) := by
-    rw [pow_add]; field_simp; ring
+    rw [pow_add]; field_simp <;> ring
   rw [e]
   simp only [zero_mul, add_zero]
   linarith

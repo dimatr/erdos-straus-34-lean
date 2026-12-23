@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+
+@[expose] public section
 
 /-!
 # A barrier for square sieve weights (Proposition 9.1 of the paper)
@@ -188,7 +192,6 @@ theorem christoffel (s : Finset ι) (p : ι → ℝ) (hp : ∀ t ∈ s, 0 < p t 
     have h1 := (hp t (h𝒯 U hU ht)).1
     have h2 : (1 - p t) ≠ 0 := by linarith [(hp t (h𝒯 U hU ht)).2]
     field_simp
-    ring
   have hQ0 : ∑ U ∈ 𝒯, dcoef 𝒯 lam p U * a U = 1 := by
     rw [← hQ, Qf_expand 𝒯 hdown lam p ∅]
   have hG : 0 < ∑ U ∈ 𝒯, a U ^ 2 / w U := by
@@ -227,12 +230,12 @@ theorem rankin {κ : Type*} (s : Finset κ) (u g : κ → ℝ) (hu : ∀ t ∈ s
     intro T hT'
     have hTs := h𝒯 T hT'
     have hP1 : 1 ≤ ∏ t ∈ T, u t := by
-      have := prod_le_prod (s := T) (f := fun _ => (1:ℝ)) (fun _ _ => zero_le_one)
+      have := prod_le_prod₀ (s := T) (f := fun _ => (1:ℝ)) (fun _ _ => zero_le_one)
         (fun t ht => hu t (hTs ht))
       simpa using this
     have hP0 : 0 < ∏ t ∈ T, u t := by linarith
     have hg0 : 0 ≤ ∏ t ∈ T, g t := prod_nonneg fun t ht => hg t (hTs ht)
-    rw [prod_mul_distrib, Real.finset_prod_rpow T u (fun t ht => by linarith [hu t (hTs ht)]),
+    rw [prod_mul_distrib, Real.finsetProd_rpow T u (fun t ht => by linarith [hu t (hTs ht)]),
       rpow_neg hP0.le]
     have hPs : 0 < (∏ t ∈ T, u t) ^ σ := rpow_pos_of_pos hP0 σ
     have hle : (∏ t ∈ T, u t) ^ σ ≤ ξ ^ σ := rpow_le_rpow hP0.le (hT T hT') hσ
@@ -250,7 +253,7 @@ theorem rankin {κ : Type*} (s : Finset κ) (u g : κ → ℝ) (hu : ∀ t ∈ s
               prod_nonneg fun t ht => hx0 t (mem_powerset.1 hT' ht)) (rpow_nonneg hξ σ)
     _ = ξ ^ σ * ∏ t ∈ s, (1 + g t * u t ^ (-σ)) := by rw [prod_one_add]
     _ ≤ ξ ^ σ * ∏ t ∈ s, exp (g t * u t ^ (-σ)) := by
-        refine mul_le_mul_of_nonneg_left (prod_le_prod (fun t ht => by linarith [hx0 t ht])
+        refine mul_le_mul_of_nonneg_left (prod_le_prod₀ (fun t ht => by linarith [hx0 t ht])
           fun t _ => by linarith [add_one_le_exp (g t * u t ^ (-σ))]) (rpow_nonneg hξ σ)
     _ = ξ ^ σ * exp (∑ t ∈ s, g t * u t ^ (-σ)) := by rw [exp_sum]
 
@@ -266,7 +269,7 @@ lemma tele_step (x σ : ℝ) (hx : 1 ≤ x) (hσ : 0 < σ) (hσ1 : σ ≤ 1) :
   have hB : 0 < (x + 1) ^ σ := rpow_pos_of_pos hz σ
   have hbern := rpow_one_add_le_one_add_mul_self (s := -1 / (x + 1))
     (by rw [neg_div, neg_le_neg_iff, div_le_one hz]; linarith) hσ.le hσ1
-  have heq : 1 + -1 / (x + 1) = x / (x + 1) := by field_simp
+  have heq : 1 + -1 / (x + 1) = x / (x + 1) := by field_simp <;> ring
   rw [heq, div_rpow (by linarith) hz.le] at hbern
   -- hbern : x^σ / (x+1)^σ ≤ 1 + σ * (-1/(x+1))
   set A := x ^ σ
@@ -274,7 +277,7 @@ lemma tele_step (x σ : ℝ) (hx : 1 ≤ x) (hσ : 0 < σ) (hσ1 : σ ≤ 1) :
   have h1 : A * (x + 1) ≤ B * (x + 1) - σ * B := by
     rw [div_le_iff₀ hB] at hbern
     have : (1 + σ * (-1 / (x + 1))) * B * (x + 1) = B * (x + 1) - σ * B := by
-      field_simp; ring
+      field_simp <;> ring
     nlinarith
   have hAB : A ≤ B := by nlinarith
   rw [le_div_iff₀ hσ, div_sub_div _ _ hA.ne' hB.ne', div_mul_eq_mul_div, div_le_div_iff₀
@@ -293,7 +296,7 @@ lemma harmonic_sigma_aux (σ : ℝ) (hσ : 0 < σ) (hσ1 : σ ≤ 1) (M : ℕ) :
     push_cast at this ih ⊢
     have e : (1 - 1 / ((M:ℝ) + 1 + 1) ^ σ) / σ =
         (1 - 1 / ((M:ℝ) + 1) ^ σ) / σ + (1 / ((M:ℝ) + 1) ^ σ - 1 / ((M:ℝ) + 1 + 1) ^ σ) / σ := by
-      field_simp; ring
+      field_simp <;> ring
     rw [e]
     linarith
 
@@ -325,7 +328,7 @@ lemma typeII_term (K : ℝ) (hK : 4 ≤ K) (m : ℝ) (hm : 1 ≤ m) (σ : ℝ) (
     rw [div_le_div_iff₀ (by linarith) (by linarith)]; linarith
   have h2 : ((K * m - 1) ^ σ)⁻¹ ≤ (m ^ σ)⁻¹ := inv_anti₀ hmσ hle
   have e : 2 / K * (1 / (m * m ^ σ)) = 2 / (K * m) * (m ^ σ)⁻¹ := by
-    field_simp; ring
+    field_simp <;> ring
   rw [e]
   exact mul_le_mul h1 h2 (inv_nonneg.2 (rpow_nonneg (by linarith) σ)) (by positivity)
 
@@ -361,7 +364,7 @@ theorem typeII_sum_le (K : ℕ) (hK : 4 ≤ K) (s : Finset (ℕ × ℕ × ℕ))
         f t.1 * f t.2.1 * f t.2.2 := by
       simp only [hf]
       rw [mul_rpow (by positivity) (by positivity), mul_rpow (by positivity) (by positivity)]
-      field_simp; ring
+      field_simp <;> ring
     rw [hfm] at this
     simpa [uII] using this
   calc ∑ t ∈ s, 1 / (uII K t - 1) * uII K t ^ (-σ)
@@ -382,11 +385,11 @@ theorem typeII_sum_le (K : ℕ) (hK : 4 ≤ K) (s : Finset (ℕ × ℕ × ℕ))
         gcongr
         · exact sum_nonneg fun n _ => hf0 n
         · exact harmonic_sigma_le σ hσ hσ1 M
-    _ = 16 / (K * σ ^ 3) := by field_simp; ring
+    _ = 16 / (K * σ ^ 3) := by field_simp <;> ring
 
 lemma one_le_prod_of_one_le' {κ : Type*} (T : Finset κ) (f : κ → ℝ) (h : ∀ t ∈ T, 1 ≤ f t) :
     1 ≤ ∏ t ∈ T, f t := by
-  have := prod_le_prod (s := T) (f := fun _ => (1:ℝ)) (fun _ _ => zero_le_one) h
+  have := prod_le_prod₀ (s := T) (f := fun _ => (1:ℝ)) (fun _ _ => zero_le_one) h
   simpa using this
 
 lemma three_le_uII (K : ℕ) (hK : 4 ≤ K) (t : ℕ × ℕ × ℕ)

@@ -1,5 +1,9 @@
-import ErdosStraus.Annealed.FrMass
-import ErdosStraus.Uniform.BrunK
+module
+
+public import ErdosStraus.Annealed.FrMass
+public import ErdosStraus.Uniform.BrunK
+
+@[expose] public section
 /-!
 # Mass along one progression (Lemma `lem:massprog`)
 
@@ -99,7 +103,7 @@ theorem massprog (L W q e z0 Y t : ℕ) (hL : 2 ^ 23 ≤ L) (hW1 : 1 ≤ W) (he 
     obtain ⟨hd, hWz⟩ := hdivk k
     have hWB : Nat.Coprime W ((W * zk k - 1) / e) :=
       Nat.Coprime.coprime_dvd_right (Nat.div_dvd_of_dvd hd) (AffineBrun.coprime_sub_one W (zk k) hWz)
-    exact Nat.Coprime.mul hWB (Nat.Coprime.coprime_dvd_left hcW hWB)
+    exact Nat.Coprime.mul_left hWB (Nat.Coprime.coprime_dvd_left hcW hWB)
   -- Brun on each piece
   have hcard : ∀ k < 16, (X'':ℝ) * lam ≤ 300 * (ell L : ℝ) * (Gk k).card := by
     intro k hk
@@ -206,7 +210,7 @@ theorem massprog (L W q e z0 Y t : ℕ) (hL : 2 ^ 23 ≤ L) (hW1 : 1 ≤ W) (he 
       = (X'':ℝ) * lam * e / (300 * (ell L : ℝ) * W * Y) * ∑ k ∈ range 16, (1:ℝ) / (17 + k) := by
     rw [mul_sum]; apply sum_congr rfl; intro k _
     have : (17:ℝ) + k ≠ 0 := by have := (Nat.cast_nonneg k : (0:ℝ) ≤ k); linarith
-    field_simp; ring
+    field_simp <;> ring
   rw [hfac] at hbig
   refine le_trans ?_ hbig
   -- `300 Y ≤ 443 · 0.6777 · q X''`
@@ -216,9 +220,15 @@ theorem massprog (L W q e z0 Y t : ℕ) (hL : 2 ^ 23 ≤ L) (hW1 : 1 ≤ W) (he 
     have : Y ≤ q * X'' + q := by rw [Nat.mul_succ] at hYq; omega
     exact_mod_cast this
   have hX''big : (2 ^ 30 : ℝ) ≤ X'' := by
-    have h30 : 2 ^ 30 ≤ 2 ^ J0F L := Nat.pow_le_pow_right (by norm_num) (by unfold J0F; omega)
-    exact_mod_cast le_trans h30 hJ
-  have hkey : (Y:ℝ) * 300 ≤ 443 * 0.6777 * (q * X'') := by nlinarith
+    have h30F : 30 ≤ J0F L := by unfold J0F; omega
+    have h30 : 2 ^ 30 ≤ 2 ^ J0F L := Nat.pow_le_pow_right (by norm_num) h30F
+    have h := le_trans h30 hJ
+    have h' : ((2 ^ 30 : ℕ) : ℝ) ≤ (X'' : ℝ) := Nat.cast_le.mpr h
+    rw [Nat.cast_pow, Nat.cast_ofNat] at h'
+    exact h'
+  have hkey : (Y:ℝ) * 300 ≤ 443 * 0.6777 * (q * X'') := by
+    have hqX : (q:ℝ) * 2 ^ 30 ≤ q * X'' := mul_le_mul_of_nonneg_left hX''big (by linarith)
+    linarith
   have hA0 : (0:ℝ) < 300 * (ell L : ℝ) * W * Y := by
     have := mul_pos (mul_pos hl300 (by linarith : (0:ℝ) < W)) (by linarith : (0:ℝ) < Y); linarith
   have hB0 : (0:ℝ) < 443 * (W:ℝ) * q * (ell L : ℝ) := by
@@ -233,7 +243,7 @@ theorem massprog (L W q e z0 Y t : ℕ) (hL : 2 ^ 23 ≤ L) (hW1 : 1 ≤ W) (he 
   have hl0 : (ell L : ℝ) ≠ 0 := hl.ne'
   have eq : (X'':ℝ) * lam * e / (300 * (ell L : ℝ) * W * Y) * 0.6777
       = lam * e / (443 * (W:ℝ) * q * (ell L : ℝ)) * ((443 * 0.6777 * ((q:ℝ) * X'')) / ((Y:ℝ) * 300)) := by
-    field_simp; ring
+    field_simp <;> ring
   calc lam * e / (443 * (W:ℝ) * q * (ell L : ℝ))
       ≤ (X'':ℝ) * lam * e / (300 * (ell L : ℝ) * W * Y) * 0.6777 := by
         rw [eq]; exact le_mul_of_one_le_right (div_nonneg hlam0 hB0.le) hratio

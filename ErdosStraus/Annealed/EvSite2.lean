@@ -1,5 +1,9 @@
-import ErdosStraus.Annealed.EvSums
-import ErdosStraus.Annealed.MassCondFull2
+module
+
+public import ErdosStraus.Annealed.EvSums
+public import ErdosStraus.Annealed.MassCondFull2
+
+@[expose] public section
 /-!
 # Instantiation: the conditional family as an abstract event family (H1–H4)
 

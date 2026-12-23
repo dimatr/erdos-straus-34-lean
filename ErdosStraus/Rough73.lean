@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
-import ErdosStraus.Defs
-import ErdosStraus.Mertens
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import ErdosStraus.Defs
+public import ErdosStraus.Mertens
+
+@[expose] public section
 /-!
 # Lemma 73.3, the rough count: sieve setup
 

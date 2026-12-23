@@ -1,4 +1,8 @@
-import ErdosStraus.Annealed.FrClass2
+module
+
+public import ErdosStraus.Annealed.FrClass2
+
+@[expose] public section
 /-!
 # Uniform `K`: the averaging modulus over **all** small primes not dividing `K`
 
@@ -36,7 +40,7 @@ theorem P0u_pos (y : ℕ) : 0 < P0u y := by
 
 theorem P0u_primes {y q : ℕ} (hq : q.Prime) (hd : q ∣ P0u y) : q ∈ SPU y := by
   unfold P0u at hd
-  obtain ⟨p, hp, hqp⟩ := (Prime.dvd_finset_prod_iff hq.prime _).mp hd
+  obtain ⟨p, hp, hqp⟩ := (Prime.dvd_finsetProd_iff hq.prime _).mp hd
   have := (Nat.prime_dvd_prime_iff_eq hq (mem_SPU hp).1).mp hqp
   rw [this]; exact hp
 
@@ -47,7 +51,7 @@ theorem coprime_K_of_dvdU {y e : ℕ} (he : e ∣ P0u y) : Nat.Coprime e Numer.K
 
 theorem prodKpU_ge_one (y : ℕ) : 1 ≤ ∏ p ∈ KpU y, (1 + 1 / (p:ℝ)) := by
   calc (1:ℝ) = ∏ _p ∈ KpU y, (1:ℝ) := by simp
-    _ ≤ _ := prod_le_prod (fun _ _ => zero_le_one) (fun p _ => by
+    _ ≤ _ := prod_le_prod₀ (fun _ _ => zero_le_one) (fun p _ => by
         have : (0:ℝ) ≤ 1 / (p:ℝ) := by positivity
         linarith)
 

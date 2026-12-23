@@ -1,12 +1,16 @@
-import ErdosStraus.KeyLemmaBox
-import Mathlib.Data.Int.Interval
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Data.Finset.Max
-import Mathlib.Tactic.Linarith
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.FieldSimp
-import ErdosStraus.Core
+module
+
+public import ErdosStraus.KeyLemmaBox
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Tactic.FieldSimp
+public import ErdosStraus.Core
+
+@[expose] public section
 /-!
 # Key Lemma 73.2(b) with the roughness of `u` replaced by a cofactor bound (step 1 of A″)
 

@@ -1,5 +1,9 @@
-import ErdosStraus.BoxA.KPX
-import ErdosStraus.BoxA.NumF
+module
+
+public import ErdosStraus.BoxA.KPX
+public import ErdosStraus.BoxA.NumF
+
+@[expose] public section
 /-!
 # Full family, part 4: Prop 6.4 for a full-family event family at the free-order parameters
 

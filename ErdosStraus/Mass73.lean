@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Nat.Squarefree
-import ErdosStraus.Conditional
-import ErdosStraus.Family
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Nat.Squarefree
+public import ErdosStraus.Conditional
+public import ErdosStraus.Family
+
+@[expose] public section
 /-!
 # The enumeration contains every admissible triple; two small sums
 

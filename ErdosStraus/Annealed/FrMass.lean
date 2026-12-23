@@ -1,7 +1,11 @@
-import ErdosStraus.Annealed.FrBrun
-import ErdosStraus.Annealed.MassCondFull
-import ErdosStraus.Annealed.MassCondFull2
-import ErdosStraus.Annealed.WeightedPairs
+module
+
+public import ErdosStraus.Annealed.FrBrun
+public import ErdosStraus.Annealed.MassCondFull
+public import ErdosStraus.Annealed.MassCondFull2
+public import ErdosStraus.Annealed.WeightedPairs
+
+@[expose] public section
 /-!
 # The conditional mass at the free-order parameters `Q = QF L = 2^{128ℓ}`, `E0 = E0F L = 2^{5ℓ}`
 

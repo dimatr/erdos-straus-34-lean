@@ -1,9 +1,13 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Nat.GCD.BigOperators
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.NumberTheory.Primorial
-import ErdosStraus.Defs
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Nat.GCD.BigOperators
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.NumberTheory.Primorial
+public import ErdosStraus.Defs
+
+@[expose] public section
 /-!
 # Divisor-count inputs for the `ω > K₀` count
 
@@ -40,7 +44,7 @@ theorem card_divisors_le (u : ℕ) :
     u.divisors.card ≤ 2 * (u.divisors.filter (fun e => e * e ≤ u)).card := by
   rcases Nat.eq_zero_or_pos u with rfl | hu
   · simp
-  have hsplit := filter_card_add_filter_neg_card_eq_card (s := u.divisors) (fun e => e * e ≤ u)
+  have hsplit := card_filter_add_card_filter_not (s := u.divisors) (fun e => e * e ≤ u)
   have hlarge : (u.divisors.filter (fun e => ¬ e * e ≤ u)).card
       ≤ (u.divisors.filter (fun e => e * e ≤ u)).card := by
     apply card_le_card_of_injOn (fun e => u / e)

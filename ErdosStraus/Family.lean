@@ -1,4 +1,8 @@
-import ErdosStraus.Defs
+module
+
+public import ErdosStraus.Defs
+
+@[expose] public section
 /-!
 # The enumeration of triples and its size
 

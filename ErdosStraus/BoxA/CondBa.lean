@@ -1,6 +1,10 @@
-import ErdosStraus.Annealed.EvSite2
-import ErdosStraus.Annealed.FrDefs
-import ErdosStraus.BoxA.KeyBa
+module
+
+public import ErdosStraus.Annealed.EvSite2
+public import ErdosStraus.Annealed.FrDefs
+public import ErdosStraus.BoxA.KeyBa
+
+@[expose] public section
 /-!
 # Box region `B_a`, part 4: the conditional key lemma
 

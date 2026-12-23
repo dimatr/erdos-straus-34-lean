@@ -1,4 +1,8 @@
-import ErdosStraus.Annealed.FrDefs
+module
+
+public import ErdosStraus.Annealed.FrDefs
+
+@[expose] public section
 /-!
 # Free-order Fubini: slot definitions (design notes §6c, step (3))
 
@@ -35,7 +39,7 @@ variable {fam : List Ev} {k Q K0 : ℕ} {c0 cr c1 c2 μ : ℝ}
 
 theorem cnt_anti {M : ℕ} {A B : Finset VtxE} (h : A ⊆ B) :
     EvGasPolymer.cntE M B ≤ EvGasPolymer.cntE M A :=
-  card_le_card (monotone_filter_right _ (fun _ hn y hy => hn y (h hy)))
+  card_le_card (monotone_filter_right _ (fun _ _ hn y hy => hn y (h hy)))
 
 /-- Sums over the two copies. -/
 theorem sum_Ug (g : Ev → ℝ) : ∑ y ∈ EvGasPolymer.UgE fam, g y.2 = 2 * ∑ t ∈ fam.toFinset, g t := by

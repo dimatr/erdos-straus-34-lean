@@ -1,6 +1,10 @@
-import ErdosStraus.Annealed.EvSite2
-import ErdosStraus.Annealed.FrDefs
-import ErdosStraus.BoxA.KeyFull
+module
+
+public import ErdosStraus.Annealed.EvSite2
+public import ErdosStraus.Annealed.FrDefs
+public import ErdosStraus.BoxA.KeyFull
+
+@[expose] public section
 /-!
 # The full Type II family, conditional form of the Key Lemma
 

@@ -1,5 +1,9 @@
-import ErdosStraus.BoxA.CondX
-import ErdosStraus.BoxA.CondFull
+module
+
+public import ErdosStraus.BoxA.CondX
+public import ErdosStraus.BoxA.CondFull
+
+@[expose] public section
 /-!
 # Wide boxes, part 1: the arithmetic of injectivity
 
