@@ -99,7 +99,7 @@ step "Axioms of every declaration of every module"
 MODS=$(find ErdosStraus -name '*.lean' | sort | sed 's/\.lean$//; s#/#.#g')
 {
   echo 'import Lean.Elab.Command'
-  for m in $MODS; do echo "import $m"; done
+  for m in $MODS Solution; do echo "import $m"; done
   cat <<'EOF'
 open Lean Elab Command in
 #eval show CommandElabM Unit from do
@@ -108,18 +108,20 @@ open Lean Elab Command in
   let mut total := 0
   for idx in [0:env.header.moduleNames.size] do
     let mod := env.header.moduleNames[idx]!
-    unless (`ErdosStraus).isPrefixOf mod do continue
+    unless (`ErdosStraus).isPrefixOf mod || mod == `Solution do continue
     let names := env.header.moduleData[idx]!.constNames
     total := total + names.size
-    let ((), st) := ((names.forM fun n => Lean.CollectAxioms.collect n).run env).run {}
-    let bad := st.axioms.filter (fun a => !ok.contains a)
-    if bad.isEmpty then
+    let mut who : Array Name := #[]
+    let mut bad : Array Name := #[]
+    for n in names do
+      let axs ← Lean.collectAxioms n
+      for a in axs do
+        unless ok.contains a do
+          who := who.push n
+          unless bad.contains a do bad := bad.push a
+    if who.isEmpty then
       logInfo m!"KB-AX-OK {mod} {names.size}"
     else
-      let mut who : Array Name := #[]
-      for n in names do
-        let ((), s1) := ((Lean.CollectAxioms.collect n).run env).run {}
-        if s1.axioms.any (fun a => !ok.contains a) then who := who.push n
       logInfo m!"KB-AX-BAD {mod} {bad} {who}"
   logInfo m!"KB-AX-TOTAL {total}"
 EOF
@@ -128,7 +130,7 @@ lake env lean "$WORK/AxiomAudit.lean" > "$LOG/axioms.log" 2>&1 || { tail -n 20 "
 grep -q 'KB-AX-BAD' "$LOG/axioms.log" && { grep 'KB-AX-BAD' "$LOG/axioms.log"; die "declarations with other axioms"; }
 NOKM=$(grep -c 'KB-AX-OK' "$LOG/axioms.log" || true)
 NDECL=$(grep -oE 'KB-AX-TOTAL [0-9]+' "$LOG/axioms.log" | awk '{print $2}')
-[ "$NOKM" = "$NMOD" ] || die "audited $NOKM modules, expected $NMOD (logs/axioms.log)"
+[ "$NOKM" = "$((NMOD+1))" ] || die "audited $NOKM modules, expected $((NMOD+1)) (logs/axioms.log)"
 echo "$NDECL declarations in $NOKM modules, all within {propext, Classical.choice, Quot.sound}"
 OK+=("axiom audit: $NDECL declarations in $NOKM modules")
 
